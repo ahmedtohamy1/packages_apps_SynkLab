@@ -30,7 +30,7 @@
         android:defaultValue="true"
         android:dependency="global_actions_use_compose_dialog" />
 
-    <PreferenceCategory
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:key="power_menu_interface_category"
         android:title="@string/power_menu_interface_category">
 
@@ -40,9 +40,9 @@
             android:title="@string/power_menu_actions_title"
             android:summary="@string/power_menu_actions_summary"
             android:fragment="org.synkaeon.settings.fragments.powermenu.PowerMenuActions" />
-    </PreferenceCategory>
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
-    <PreferenceCategory
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:key="advanced_reboot_key"
         android:title="@string/power_menu_advanced_title">
 
@@ -58,6 +58,6 @@
             android:summary="@string/advanced_reboot_secured_summary"
             android:dependency="advanced_reboot"
             android:defaultValue="true" />
-    </PreferenceCategory>
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
 </PreferenceScreen>

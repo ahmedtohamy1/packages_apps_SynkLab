@@ -48,7 +48,7 @@
         alphaSlider="true" 
         android:dependency="lockscreen_info_widgets_enabled" />
 
-    <PreferenceCategory>
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
         <org.synkaeon.settings.preferences.SystemSettingListPreference
             android:key="lockscreen_widgets_style"
@@ -70,9 +70,9 @@
             android:max="100"
             android:min="0" />
 
-    </PreferenceCategory>
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
-    <PreferenceCategory>
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
         <org.synkaeon.settings.preferences.SystemSettingListPreference
             android:entries="@array/widget_entries"
@@ -122,7 +122,7 @@
             android:entryValues="@array/widget_values"
             android:summary="%s" />
     
-    </PreferenceCategory>
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
     <!-- ButtonPreference only supports start/center alignment, not end; the
          button is start-aligned here instead of the original's right alignment. -->

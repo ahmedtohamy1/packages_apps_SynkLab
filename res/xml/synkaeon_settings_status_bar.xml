@@ -17,7 +17,7 @@
         settings:morphShape="sunny"
         settings:searchable="false" />
 
-    <PreferenceCategory
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:key="status_bar_gestures_category"
         android:title="@string/gestures_category_title">
 
@@ -49,9 +49,9 @@
             android:entries="@array/status_bar_quick_qs_pulldown_entries"
             android:entryValues="@array/status_bar_quick_qs_pulldown_values"
             android:defaultValue="0" />
-    </PreferenceCategory>
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
-    <PreferenceCategory
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:key="status_bar_features_category"
         android:title="@string/status_bar_features_category">
 
@@ -92,9 +92,9 @@
             android:fragment="org.synkaeon.settings.fragments.statusbar.NetworkTrafficSettings"
             android:defaultValue="false" />
 
-    </PreferenceCategory>
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
-    <PreferenceCategory
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:key="status_bar_icons_category"
         android:title="@string/status_bar_icons_category">
 
@@ -220,10 +220,10 @@
             android:title="@string/status_bar_notif_count_title"
             android:summary="@string/status_bar_notif_count_summary"
             android:defaultValue="false" />
-    </PreferenceCategory>
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
     <!-- Status bar battery customizations -->
-    <PreferenceCategory
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:title="@string/status_bar_battery_category_title">
 
         <!-- Battery styles -->
@@ -267,10 +267,10 @@
             android:fragment="org.synkaeon.settings.fragments.statusbar.BatteryBar"
             android:defaultValue="false" />
 
-    </PreferenceCategory>
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
     <!-- Carrier label -->
-    <PreferenceCategory
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:key="status_bar_carrier_key"
         android:title="@string/status_bar_carrier_category_title">
 
@@ -288,9 +288,9 @@
             android:title="@string/custom_carrier_label_title"
             android:summary="@string/custom_carrier_label_summary" />
 
-    </PreferenceCategory>
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
-    <PreferenceCategory
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:key="status_bar_logo_category"
         android:title="@string/status_bar_logo_title">
 
@@ -333,9 +333,9 @@
             android:key="status_bar_logo_color_picker"
             android:title="@string/status_bar_logo_color_custom"
             android:defaultValue="0xFFFFFFFF" />
-    </PreferenceCategory>
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
-    <PreferenceCategory
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:title="@string/statusbar_extra_padding_category">
 
         <org.synkaeon.settings.preferences.SystemSettingSeekBarPreference
@@ -365,5 +365,5 @@
             android:max="30"
             settings:min="-30" />
 
-    </PreferenceCategory>
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 </PreferenceScreen>

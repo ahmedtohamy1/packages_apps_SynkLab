@@ -14,7 +14,7 @@
         android:selectable="false" 
         android:dependency="lock_glymps_enabled"/>
 
-    <PreferenceCategory
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:title="@string/lock_glymps_source_category">
 
         <org.synkaeon.settings.preferences.SystemSettingListPreference
@@ -47,9 +47,9 @@
             android:summary="@string/lock_glymps_folder_summary"
             android:dependency="lock_glymps_enabled" />
 
-    </PreferenceCategory>
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
-    <PreferenceCategory
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:title="@string/lock_glymps_behavior_category"
         android:dependency="lock_glymps_enabled">
 
@@ -70,9 +70,9 @@
             android:defaultValue="1800000"
             android:dependency="lock_glymps_enabled" />
 
-    </PreferenceCategory>
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
-    <PreferenceCategory
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:title="@string/lock_glymps_download_category"
         android:dependency="lock_glymps_enabled">
 
@@ -90,9 +90,9 @@
             android:entryValues="@array/lock_glymps_cache_size_values"
             android:defaultValue="5" />
 
-    </PreferenceCategory>
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
-    <PreferenceCategory
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:title="@string/lock_glymps_advanced_category"
         android:dependency="lock_glymps_enabled">
 
@@ -101,9 +101,9 @@
             android:title="@string/lock_glymps_clear_cache_title"
             android:summary="@string/lock_glymps_clear_cache_summary" />
 
-    </PreferenceCategory>
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
-    <PreferenceCategory
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:key="lock_glymps_footer"
         android:title="@string/lock_glymps_footer_title">
 
@@ -112,6 +112,6 @@
             android:selectable="false"
             android:summary="@string/lock_glymps_footer_text" />
 
-    </PreferenceCategory>
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
 </PreferenceScreen>

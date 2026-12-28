@@ -17,7 +17,7 @@
         settings:morphShape="clover4"
         settings:searchable="false" />
 
-    <PreferenceCategory
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:key="quick_settings_interface_category"
         android:title="@string/quick_settings_interface_category">
 
@@ -77,9 +77,9 @@
             android:title="@string/qs_compact_media_player_mode_title"
             android:summary="@string/qs_compact_media_player_mode_summary"
             android:defaultValue="false" />
-    </PreferenceCategory>
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
-    <PreferenceCategory
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:key="qs_brightness_slider_category"
         android:title="@string/quick_settings_brightness_slider_category">
 
@@ -134,9 +134,9 @@
             android:title="@string/qs_show_ringer_mode_title"
             android:summary="@string/qs_show_ringer_mode_summary"
             android:defaultValue="true" />
-    </PreferenceCategory>
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
-    <PreferenceCategory
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:key="qs_layout_category"
         android:title="@string/quick_settings_layout_category_title">
 
@@ -194,9 +194,9 @@
             android:title="@string/quick_settings_brightness_slider_haptic_title"
             android:summary="@string/quick_settings_tile_haptic_summary"
             android:defaultValue="true" />
-    </PreferenceCategory>
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
-    <PreferenceCategory
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:key="quick_settings_footer_category"
         android:title="@string/quick_settings_footer_category">
 
@@ -230,9 +230,9 @@
             android:key="qs_footer_show_settings"
             android:title="@string/quick_settings_footer_settings_icon_title"
             android:defaultValue="true" />
-    </PreferenceCategory>
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
-    <PreferenceCategory
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:key="quick_settings_lock_screen_category"
         android:title="@string/quick_settings_lock_screen_category">
 
@@ -249,5 +249,5 @@
             android:title="@string/quick_settings_require_unlock_title"
             android:summary="@string/quick_settings_require_unlock_summary"
             android:defaultValue="true" />
-    </PreferenceCategory>
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 </PreferenceScreen>

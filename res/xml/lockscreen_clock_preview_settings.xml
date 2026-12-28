@@ -31,7 +31,7 @@
         android:title="@string/themes_lock_screen_clock_font_title"
         android:summary="@string/themes_lock_screen_clock_font_summary" />
 
-    <PreferenceCategory
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:key="lock_screen_custom_clock_color_category"
         android:title="@string/lockscreen_custom_clock_color_category_title">
 
@@ -55,9 +55,9 @@
             android:summary="@string/custom_color_summary"
             android:persistent="false" />
 
-    </PreferenceCategory>
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
-    <PreferenceCategory
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:key="lock_screen_custom_clock_gradient_category"
         android:title="@string/lockscreen_custom_clock_gradient_category_title">
 
@@ -101,9 +101,9 @@
             settings:units="%"
             android:dependency="lock_screen_custom_clock_gradient_enabled" />
 
-    </PreferenceCategory>
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
-    <PreferenceCategory
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:key="lock_screen_custom_clock_layout_category"
         android:title="@string/lockscreen_custom_clock_layout_category_title">
 
@@ -150,9 +150,9 @@
             settings:min="-200"
             settings:units="@string/unit_pixels" />
 
-    </PreferenceCategory>
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
-    <PreferenceCategory
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:key="lock_screen_custom_clock_animation_category"
         android:title="@string/lockscreen_custom_clock_animation_category_title">
 
@@ -168,7 +168,7 @@
             android:summary="@string/lockscreen_custom_clock_aod_anim_summary"
             android:defaultValue="true" />
 
-    </PreferenceCategory>
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
     <com.android.settingslib.widget.FooterPreference
         android:key="custom_clock_style_info"

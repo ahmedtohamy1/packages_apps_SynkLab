@@ -17,7 +17,7 @@
         settings:morphShape="cookie4"
         settings:searchable="false" />
 
-    <PreferenceCategory
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:key="lock_screen_clock_category"
         android:title="@string/lock_screen_clock_category">
 
@@ -28,9 +28,9 @@
             android:summary="@string/ls_clock_summary"
             android:fragment="org.synkaeon.settings.fragments.lockscreen.ClockStyles" />
 
-    </PreferenceCategory>
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
-    <PreferenceCategory
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:key="lock_screen_widgets_category"
         android:title="@string/lock_screen_widgets_category">
 
@@ -45,9 +45,9 @@
                 android:targetClass="com.google.android.apps.ai.llmwidgets.widgetconfighome.LlmWidgetConfigActivity" />
         </org.synkaeon.settings.preferences.FeatureTilePreference>
 
-    </PreferenceCategory>
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
-    <PreferenceCategory
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:key="lock_screen_media_category"
         android:title="@string/lock_screen_media_category">
 
@@ -104,9 +104,9 @@
             android:fragment="org.synkaeon.settings.fragments.lockscreen.PulseSettings"
             android:defaultValue="false" />
 
-    </PreferenceCategory>
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
-    <PreferenceCategory
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:key="lock_screen_interface_category"
         android:title="@string/lock_screen_interface_category">
 
@@ -151,9 +151,9 @@
             android:summary="@string/keyguard_scrim_transparent_summary"
             android:defaultValue="false" />-->
 
-    </PreferenceCategory>
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
-    <!--<PreferenceCategory
+    <!--<org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:key="ambient_display_category"
         android:title="@string/ambient_display_category_title">
 
@@ -171,9 +171,9 @@
             android:summary="@string/display_icon_summary"
             android:defaultValue="false" />
 
-    </PreferenceCategory>-->
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>-->
 
-    <PreferenceCategory
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:key="lockscreen_weather_category"
         android:title="@string/lockscreen_weather_category">
 
@@ -225,9 +225,9 @@
             android:defaultValue="false"
             android:dependency="lockscreen_weather_enabled" />
 
-    </PreferenceCategory>
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
-    <PreferenceCategory
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:key="lock_screen_charging_effects_category"
         android:title="@string/lock_screen_charging_effects_category">
 
@@ -238,9 +238,9 @@
             android:fragment="org.synkaeon.settings.fragments.lockscreen.ChargingAnimationSettings"
             android:defaultValue="false" />
 
-    </PreferenceCategory>
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
-    <PreferenceCategory
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:key="lockscreen_gestures_category"
         android:title="@string/lock_screen_fingerprint_category">
 
@@ -256,9 +256,9 @@
             android:summary="@string/lock_screen_fingerprint_error_vibration_summary"
             android:defaultValue="true" />
 
-    </PreferenceCategory>
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
-    <PreferenceCategory
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:key="lock_screen_power_menu_category"
         android:title="@string/power_menu_title">
 
@@ -269,6 +269,6 @@
             android:summary="@string/power_menu_lock_screen_secure_summary"
             android:defaultValue="true" />
 
-    </PreferenceCategory>
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
 </PreferenceScreen>

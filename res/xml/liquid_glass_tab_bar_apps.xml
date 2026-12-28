@@ -8,7 +8,7 @@
     android:title="@string/liquid_glass_tab_bars_apps_title">
 
     <!-- Filled with the launcher apps when the screen opens -->
-    <PreferenceCategory
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:key="liquid_glass_tab_bars_apps_category" />
 
 </PreferenceScreen>

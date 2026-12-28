@@ -7,6 +7,7 @@
 
 package org.synkaeon.settings.fragments.miscellaneous
 
+import androidx.compose.ui.semantics.heading
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.RowScope
@@ -113,13 +114,12 @@ import com.android.settingslib.spa.framework.theme.SettingsShape
 import com.android.settingslib.spa.framework.theme.SettingsTheme
 import com.android.settingslib.spa.framework.theme.SettingsSpace
 import com.android.settingslib.spa.widget.dialog.getDialogWidth
-import com.android.settingslib.spa.widget.ui.CategoryTitle
 
 // ---------------------------------------------------------------------------
 // Shared Material 3 Expressive building blocks for every SynkLab screen.
 //
 // Everything here is layered on SettingsLib SPA tokens (SettingsSpace,
-// SettingsShape, SettingsDimension) and widgets (CategoryTitle,
+// SettingsShape, SettingsDimension) and widgets (SectionTitle,
 // getDialogWidth) so the screens follow the same rhythm as stock Settings:
 // 16dp screen inset, 20dp grouped-card corners with 2dp gaps between rows,
 // surfaceBright row containers, and full-pill buttons.
@@ -368,8 +368,26 @@ class ExpressiveGroupScope internal constructor() {
     }
 }
 
+/** The title of a section, as SectionPreferenceCategory shows it on the preference pages. */
+@Composable
+fun SectionTitle(title: String) {
+    Text(
+        text = title,
+        modifier = Modifier
+            .semantics { heading() }
+            .padding(
+                start = SettingsSpace.extraSmall4,
+                top = SettingsSpace.small3,
+                end = SettingsSpace.extraSmall4,
+                bottom = SettingsSpace.extraSmall4,
+            ),
+        color = MaterialTheme.colorScheme.primary,
+        style = MaterialTheme.typography.bodyMedium,
+    )
+}
+
 /**
- * A titled group of rows: [CategoryTitle] above a column of segmented rows (large outer corners,
+ * A titled group of rows: [SectionTitle] above a column of segmented rows (large outer corners,
  * small inner corners, 2dp gaps). Each row is declared with [ExpressiveGroupScope.item] so the
  * group knows its index and count and can hand every row the right
  * [ListItemDefaults.segmentedShapes]. When [collapsible] is set the title doubles as an
@@ -403,11 +421,11 @@ fun ExpressiveGroup(
                     ) { clickSound(); expanded = !expanded },
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Column(modifier = Modifier.weight(1f)) { CategoryTitle(title) }
+                Column(modifier = Modifier.weight(1f)) { SectionTitle(title) }
                 ExpressiveExpandIcon(expanded)
             }
         } else if (title.isNotEmpty()) {
-            CategoryTitle(title)
+            SectionTitle(title)
         }
         AnimatedVisibility(visible = !collapsible || expanded) {
             Column(

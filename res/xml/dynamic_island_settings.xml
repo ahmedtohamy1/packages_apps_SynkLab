@@ -15,7 +15,7 @@
         android:title="@string/status_bar_dynamic_island_title"
         android:defaultValue="false" />
 
-    <PreferenceCategory
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:key="dynamic_island_customization_category"
         android:title="@string/dynamic_island_customization_title">
 
@@ -85,9 +85,9 @@
             android:entryValues="@array/dynamic_island_popup_color_mode_values"
             android:defaultValue="0" />
 
-    </PreferenceCategory>
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
-    <PreferenceCategory
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:key="dynamic_island_cards_category"
         android:title="@string/dynamic_island_cards_title">
 
@@ -142,9 +142,9 @@
             android:dependency="status_bar_show_dynamic_island"
             android:defaultValue="false" />
 
-    </PreferenceCategory>
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
-    <PreferenceCategory
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:key="dynamic_island_features_category"
         android:title="@string/dynamic_island_features_title">
 
@@ -302,9 +302,9 @@
             android:dependency="status_bar_show_dynamic_island"
             android:defaultValue="false" />
 
-    </PreferenceCategory>
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
-    <PreferenceCategory
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:key="dynamic_island_footer_category"
         android:title="@string/dynamic_island_footer_title">
 
@@ -314,6 +314,6 @@
             android:icon="@drawable/ic_info"
             android:selectable="false" />
 
-    </PreferenceCategory>
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
 </PreferenceScreen>

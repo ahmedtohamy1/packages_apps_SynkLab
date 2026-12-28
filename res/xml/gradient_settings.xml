@@ -26,7 +26,7 @@
         settings:morphShape="cookie9"
         settings:searchable="false" />
 
-    <PreferenceCategory
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:key="gradient_elements"
         android:title="@string/gradient_elements_category" >
 
@@ -44,9 +44,9 @@
             android:key="volume_slider_gradient"
             android:title="@string/volume_slider_gradient_title"
             android:summary="@string/volume_slider_gradient_summary" />
-    </PreferenceCategory>
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
-    <PreferenceCategory
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:key="gradient_colors"
         android:title="@string/gradient_colors_category" >
 
@@ -77,6 +77,6 @@
             settings:min="0"
             settings:interval="1"
             settings:units="°" />
-    </PreferenceCategory>
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
 </PreferenceScreen>

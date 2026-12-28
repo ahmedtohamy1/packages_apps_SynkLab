@@ -17,7 +17,7 @@
         settings:morphShape="cookie7"
         settings:searchable="false" />
 
-    <!--<PreferenceCategory
+    <!--<org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:key="notifications_general_category"
         android:title="@string/general_category_title">
 
@@ -27,9 +27,9 @@
             android:summary="@string/essential_notifications_summary"
             android:fragment="org.synkaeon.settings.fragments.notifications.EssentialNotificationsSettings" />
 
-    </PreferenceCategory>-->
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>-->
 
-    <PreferenceCategory
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:key="heads_up"
         android:title="@string/notifications_heads_up_title">
 
@@ -62,9 +62,9 @@
             android:max="10"
             android:dependency="heads_up_notifications_enabled" />
 
-    </PreferenceCategory>
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
-    <PreferenceCategory
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:key="notifications_interface_category"
         android:title="@string/notifications_interface_category">
 
@@ -103,9 +103,9 @@
             android:summary="@string/notifications_kill_app_button_summary"
             android:defaultValue="false" />
 
-    </PreferenceCategory>
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
-    <PreferenceCategory
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:key="notifications_sounds_vibration_category"
         android:title="@string/notifications_sounds_vibration_category">
 
@@ -115,6 +115,6 @@
             android:summary="@string/notifications_alert_display_on_summary"
             android:defaultValue="true" />
 
-    </PreferenceCategory>
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
 </PreferenceScreen>

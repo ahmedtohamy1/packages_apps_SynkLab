@@ -24,7 +24,7 @@
         settings:morphShape="cookie9"
         settings:searchable="false" />
     
-    <PreferenceCategory
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:key="wallpaper_blur"
         android:title="@string/wallpaper_blur_title">
 
@@ -43,9 +43,9 @@
             android:entryValues="@array/wallpaper_blur_filter_values"
             android:summary="%s"
             android:defaultValue="0" />
-    </PreferenceCategory>
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
     
-    <PreferenceCategory
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:key="wallpaper_effects"
         android:title="@string/wallpaper_effects_title">
         
@@ -104,9 +104,9 @@
             settings:units=" levels"
             android:max="16"
             android:min="2"/>
-    </PreferenceCategory>
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
     
-    <PreferenceCategory
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:key="wallpaper_dim"
         android:title="@string/wallpaper_dim_title">
 
@@ -127,7 +127,7 @@
             settings:units="%"
             android:max="100"
             android:min="1"/>
-    </PreferenceCategory>
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
     
     <com.android.settingslib.widget.FooterPreference
         android:key="wallpaper_styles_footer"

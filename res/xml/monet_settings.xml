@@ -25,7 +25,7 @@
         android:layout="@layout/monet_preview"
         android:selectable="false"/>
 
-    <PreferenceCategory
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:title="@string/color_settings_category"
         android:key="color_settings_category">
 
@@ -55,9 +55,9 @@
             android:entryValues="@array/monet_engine_style_values"
             android:defaultValue="TONAL_SPOT" />
 
-    </PreferenceCategory>
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
-    <PreferenceCategory
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:title="@string/secondary_seed_category"
         android:key="secondary_seed_category">
 
@@ -73,9 +73,9 @@
             android:defaultValue="0xFFFF5500"
             android:persistent="false" />
 
-    </PreferenceCategory>
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
-    <PreferenceCategory
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:title="@string/advanced_settings_category"
         android:key="advanced_settings_category">
 
@@ -156,9 +156,9 @@
             android:defaultValue="0"
             android:persistent="false" />
 
-    </PreferenceCategory>
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
-    <PreferenceCategory
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:title="@string/hue_tone_settings_category"
         android:key="hue_tone_settings_category">
 
@@ -195,7 +195,7 @@
             android:defaultValue="0"
             android:persistent="false" />
 
-    </PreferenceCategory>
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
     <com.android.settingslib.widget.UntitledPreferenceCategory
         android:key="monet_two_category">

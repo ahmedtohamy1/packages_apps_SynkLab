@@ -14,7 +14,7 @@
         android:selectable="false"
         settings:searchable="false" />
 
-    <PreferenceCategory
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:key="liquid_glass_category"
         android:title="@string/liquid_glass_title">
 
@@ -59,9 +59,9 @@
             android:dependency="liquid_glass"
             android:defaultValue="0" />
 
-    </PreferenceCategory>
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
-    <PreferenceCategory
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:key="liquid_glass_shade_category"
         android:title="@string/liquid_glass_shade_category">
 
@@ -73,9 +73,9 @@
             android:dependency="liquid_glass"
             android:defaultValue="false" />
 
-    </PreferenceCategory>
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
-    <PreferenceCategory
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:key="liquid_glass_look_category"
         android:title="@string/liquid_glass_look_category">
 
@@ -134,9 +134,9 @@
             android:dependency="liquid_glass"
             android:defaultValue="100" />
 
-    </PreferenceCategory>
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
-    <PreferenceCategory
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:key="liquid_glass_notif_category"
         android:title="@string/liquid_glass_notif_category">
 
@@ -193,9 +193,9 @@
             android:dependency="liquid_glass"
             android:defaultValue="650" />
 
-    </PreferenceCategory>
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
-    <PreferenceCategory
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:key="liquid_glass_lock_category"
         android:title="@string/liquid_glass_lock_category">
 
@@ -210,9 +210,9 @@
             android:dependency="liquid_glass"
             android:defaultValue="100" />
 
-    </PreferenceCategory>
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
-    <PreferenceCategory
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:key="blur_edge_category"
         android:title="@string/blur_edge_category">
 
@@ -279,9 +279,9 @@
             android:dependency="ax_blur_tint_override_enabled"
             android:defaultValue="50" />
 
-    </PreferenceCategory>
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
-    <PreferenceCategory
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:key="liquid_glass_tab_bars_category"
         android:title="@string/liquid_glass_tab_bars_category">
 
@@ -300,6 +300,6 @@
             android:dependency="liquid_glass_tab_bars"
             android:fragment="org.synkaeon.settings.fragments.themes.LiquidGlassTabBarApps" />
 
-    </PreferenceCategory>
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
 </PreferenceScreen>

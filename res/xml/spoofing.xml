@@ -11,7 +11,7 @@
     android:title="@string/spoofing_title">
 
     <!-- Integrity -->
-    <PreferenceCategory
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:key="spoofing_integrity_category"
         android:title="@string/spoofing_integrity_category">
 
@@ -30,10 +30,10 @@
             android:summary="@string/play_integrity_fix_summary"
             android:fragment="org.synkaeon.settings.fragments.miscellaneous.PlayIntegrityFix"
             android:defaultValue="true" />
-    </PreferenceCategory>
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
     <!-- Device Identity -->
-    <PreferenceCategory
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:key="spoofing_identity_category"
         android:title="@string/spoofing_identity_category">
 
@@ -50,10 +50,10 @@
             android:title="@string/spoofing_pixel_props_title"
             android:summary="@string/spoofing_pixel_props_summary"
             android:fragment="org.synkaeon.settings.fragments.miscellaneous.PixelPropsSettings" />
-    </PreferenceCategory>
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
     <!-- Features -->
-    <PreferenceCategory
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:key="spoofing_features_category"
         android:title="@string/spoofing_features_category">
 
@@ -63,9 +63,9 @@
             android:title="@string/tensor_spoof_title"
             android:summary="@string/tensor_spoof_summary"
             android:fragment="org.synkaeon.settings.fragments.miscellaneous.TensorTargetsSettings" />
-    </PreferenceCategory>
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
-    <PreferenceCategory
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:key="spoofing_app_specific_category"
         android:title="@string/spoofing_app_specific_category">
 
@@ -82,7 +82,7 @@
             android:title="@string/spoofing_snap_title"
             android:summary="@string/spoofing_snap_summary"
             android:defaultValue="false" />
-    </PreferenceCategory>
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
     <!-- Reset -->
     <com.android.settingslib.widget.ButtonPreference

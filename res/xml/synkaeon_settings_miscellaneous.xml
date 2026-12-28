@@ -17,7 +17,7 @@
         settings:morphShape="cookie12"
         settings:searchable="false" />
 
-    <PreferenceCategory
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:key="miscellaneous_spoofing_category"
         android:title="@string/miscellaneous_spoofing_category">
 
@@ -27,9 +27,9 @@
             android:summary="@string/spoofing_summary"
             android:fragment="org.synkaeon.settings.fragments.miscellaneous.Spoofing" />
 
-    </PreferenceCategory>
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
-    <PreferenceCategory
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:key="miscellaneous_gestures_category"
         android:title="@string/gestures_category_title">
 
@@ -97,9 +97,9 @@
             settings:min="1"
             settings:units="@string/unit_hz" />
 
-    </PreferenceCategory>
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
-    <PreferenceCategory
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:key="miscellaneous_general_category"
         android:title="@string/general_category_title">
 
@@ -165,9 +165,9 @@
             android:summary="@string/miscellaneous_ignore_window_secure_summary"
             android:defaultValue="false" />
 
-    </PreferenceCategory>
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
-    <PreferenceCategory
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:key="miscellaneous_developer_options_category"
         android:title="@string/miscellaneous_developer_options_category">
 
@@ -219,6 +219,6 @@
             android:summary="@string/miscellaneous_screenshot_flash_summary"
             android:defaultValue="true" />
 
-    </PreferenceCategory>
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
 </PreferenceScreen>

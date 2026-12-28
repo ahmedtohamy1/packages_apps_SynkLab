@@ -66,7 +66,7 @@
         android:defaultValue="3"
         android:dependency="charging_animation_enabled" />
 
-    <PreferenceCategory
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:key="charging_appearance_category"
         android:title="@string/charging_appearance_category_title">
 
@@ -79,9 +79,9 @@
             android:defaultValue="0"
             android:dependency="charging_animation_enabled" />
 
-    </PreferenceCategory>
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
-    <PreferenceCategory
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:key="charging_display_category"
         android:title="@string/charging_display_category_title">
 
@@ -99,10 +99,10 @@
             android:defaultValue="true"
             android:dependency="charging_animation_enabled" />
 
-    </PreferenceCategory>
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
     <!-- Plug-in animation -->
-    <PreferenceCategory
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:key="charging_plug_animation_category"
         android:title="@string/charging_plug_animation_category_title">
 
@@ -124,6 +124,6 @@
                 android:targetClass="com.crdroid.themestore.charging.ChargingAnimationsActivity" />
         </org.synkaeon.settings.preferences.FeatureTilePreference>
 
-    </PreferenceCategory>
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
 </PreferenceScreen>

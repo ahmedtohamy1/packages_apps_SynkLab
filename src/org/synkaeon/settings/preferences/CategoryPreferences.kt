@@ -8,11 +8,14 @@ package org.synkaeon.settings.preferences
 import android.content.Context
 import android.util.AttributeSet
 import android.widget.ImageView
+import android.widget.TextView
 import androidx.annotation.LayoutRes
 import androidx.preference.Preference
+import androidx.preference.PreferenceCategory
 import androidx.preference.PreferenceViewHolder
 import com.android.settings.R
 import com.android.settingslib.widget.GroupSectionDividerMixin
+import com.android.settingslib.widget.theme.R as ThemeR
 import org.synkaeon.settings.widget.CategoryCardView
 import org.synkaeon.settings.widget.EntranceMotion
 import org.synkaeon.settings.widget.ImageVectorDrawable
@@ -88,5 +91,17 @@ class CategoryHeaderPreference(context: Context, attrs: AttributeSet?) :
     CategoryAccentPreference(context, attrs, R.layout.category_header) {
     init {
         isSelectable = false
+    }
+}
+
+/** A section of a page, with its title in the colour of the theme. */
+class SectionPreferenceCategory(context: Context, attrs: AttributeSet?) :
+    PreferenceCategory(context, attrs) {
+
+    override fun onBindViewHolder(holder: PreferenceViewHolder) {
+        super.onBindViewHolder(holder)
+        val title = holder.findViewById(android.R.id.title) as? TextView ?: return
+        title.setTextAppearance(ThemeR.style.TextAppearance_SettingsLib_BodyMedium)
+        title.setTextColor(context.getColor(ThemeR.color.settingslib_materialColorPrimary))
     }
 }

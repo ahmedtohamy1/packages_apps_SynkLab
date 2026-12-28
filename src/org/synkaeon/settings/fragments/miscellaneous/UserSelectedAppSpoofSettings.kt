@@ -90,7 +90,6 @@ import com.android.settings.R
 import com.android.settingslib.spa.framework.theme.SettingsShape
 import com.android.settingslib.spa.framework.theme.SettingsSpace
 import com.android.settingslib.spa.widget.dialog.getDialogWidth
-import com.android.settingslib.spa.widget.ui.CategoryTitle
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -457,7 +456,7 @@ private fun AppSpoofingContent(context: Context) {
                     Spacer(modifier = Modifier.height(SettingsSpace.small1))
 
                     if (configuredMap.isNotEmpty()) {
-                        CategoryTitle(stringResource(R.string.app_spoofing_configured_apps))
+                        SectionTitle(stringResource(R.string.app_spoofing_configured_apps))
 
                         val configuredApps = configuredMap.entries.toList().mapNotNull { (pkg, profile) ->
                             allApps.find { it.packageName == pkg }?.let { Triple(pkg, profile, it) }

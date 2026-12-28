@@ -91,7 +91,7 @@
         android:fragment="org.synkaeon.settings.fragments.statusbar.DynamicBarLyrics"
         android:dependency="ax_dynamic_bar_lyrics" />
 
-    <PreferenceCategory
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:key="dynamic_bar_events_category"
         android:title="@string/dynamic_bar_events"
         android:dependency="ax_dynamic_bar_enabled">
@@ -237,9 +237,9 @@
             android:summary="@string/dynamic_bar_event_biometric_summary"
             android:icon="@drawable/ic_fingerprint"
             android:defaultValue="true" />
-    </PreferenceCategory>
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
-    <PreferenceCategory
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:key="dynamic_bar_guide_category">
 
         <org.synkaeon.settings.preferences.FeatureTilePreference
@@ -248,9 +248,9 @@
             android:summary="@string/dynamic_bar_guide_chip"
             android:icon="@drawable/ic_touch_app"
             android:fragment="org.synkaeon.settings.fragments.statusbar.DynamicBarGuide" />
-    </PreferenceCategory>
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
-    <PreferenceCategory
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:key="dynamic_bar_footer_category"
         android:title="@string/dynamic_bar_footer_title">
 
@@ -259,6 +259,6 @@
             android:title="@string/dynamic_bar_footer_body"
             android:icon="@drawable/ic_info"
             android:selectable="false" />
-    </PreferenceCategory>
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
 </PreferenceScreen>

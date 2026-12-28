@@ -22,7 +22,7 @@
         android:defaultValue="0" />
 
     <!-- The rows of the looks are added by QsPanelStyleSettings. -->
-    <PreferenceCategory
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:key="qs_remix_style"
         android:title="@string/qs_remix_style_title" />
 
