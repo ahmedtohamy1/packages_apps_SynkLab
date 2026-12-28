@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Synkaeon
+     SPDX-License-Identifier: Apache-2.0
+-->
+<!-- The ids are those of SettingsLib's slider layout, which SliderPreference looks up. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:baselineAligned="false"
+    android:clipToPadding="false"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="?android:attr/listPreferredItemPaddingStart"
+    android:paddingEnd="?android:attr/listPreferredItemPaddingEnd">
+
+    <include layout="@layout/settingslib_icon_frame" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:paddingVertical="@dimen/settingslib_expressive_space_small1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:minHeight="32dp"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@android:id/title"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:maxLines="3"
+                android:textAlignment="viewStart"
+                android:textAppearance="?android:attr/textAppearanceListItem" />
+
+            <ImageButton
+                android:id="@+id/slider_reset"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_marginVertical="-10dp"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/slider_reset"
+                android:scaleType="center"
+                android:src="@drawable/ic_custom_seekbar_reset"
+                android:tint="@color/settingslib_materialColorOnSurfaceVariant"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/slider_value"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:background="@drawable/slider_value_background"
+                android:ellipsize="end"
+                android:gravity="center"
+                android:maxWidth="160dp"
+                android:minWidth="48dp"
+                android:minHeight="28dp"
+                android:paddingHorizontal="12dp"
+                android:singleLine="true"
+                android:textAppearance="@style/TextAppearance.SettingsLib.LabelLarge.Emphasized"
+                android:textColor="@color/slider_button_content" />
+        </LinearLayout>
+
+        <!-- On its own line, so the row keeps its height when the reset button appears. -->
+        <TextView
+            android:id="@android:id/summary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:maxLines="10"
+            android:textAlignment="viewStart"
+            android:textAppearance="?android:attr/textAppearanceListItemSecondary"
+            android:textColor="?android:attr/textColorSecondary" />
+
+        <LinearLayout
+            android:id="@+id/slider_frame"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:clipChildren="false"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <org.synkaeon.settings.widget.ExpressiveIconButton
+                android:id="@+id/icon_start_frame"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:contentDescription="@string/slider_decrease"
+                android:focusable="true">
+
+                <ImageView
+                    android:id="@+id/icon_start"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:duplicateParentState="true"
+                    android:tint="@color/settingslib_materialColorOnSecondaryContainer" />
+            </org.synkaeon.settings.widget.ExpressiveIconButton>
+
+            <com.google.android.material.slider.Slider
+                android:id="@+id/slider"
+                style="@style/SettingslibSliderStyle.Expressive"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:theme="@style/Theme.Material3.DynamicColors.DayNight.FocusRings" />
+
+            <org.synkaeon.settings.widget.ExpressiveIconButton
+                android:id="@+id/icon_end_frame"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:contentDescription="@string/slider_increase"
+                android:focusable="true">
+
+                <ImageView
+                    android:id="@+id/icon_end"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:duplicateParentState="true"
+                    android:tint="@color/settingslib_materialColorOnSecondaryContainer" />
+            </org.synkaeon.settings.widget.ExpressiveIconButton>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/label_frame"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@android:id/text1"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textAlignment="viewStart"
+                android:textAppearance="?android:attr/textAppearanceSmall"
+                android:textColor="?android:attr/textColorSecondary" />
+
+            <TextView
+                android:id="@android:id/text2"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textAlignment="viewEnd"
+                android:textAppearance="?android:attr/textAppearanceSmall"
+                android:textColor="?android:attr/textColorSecondary" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

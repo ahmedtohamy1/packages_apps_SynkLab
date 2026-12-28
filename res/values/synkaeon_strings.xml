@@ -2035,4 +2035,9 @@
     <!-- Lockscreen lock icon -->
     <string name="lockscreen_hide_lock_icon_title">Hide lock icon</string>
     <string name="lockscreen_hide_lock_icon_summary">Hide the lock and unlock icons on the lockscreen while keeping the fingerprint icon visible</string>
+
+    <!-- Slider preferences -->
+    <string name="slider_decrease">Decrease</string>
+    <string name="slider_increase">Increase</string>
+    <string name="slider_reset">Reset to default</string>
 </resources>

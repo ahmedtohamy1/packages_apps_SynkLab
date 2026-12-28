@@ -18,18 +18,14 @@ package org.synkaeon.settings.preferences;
 
 import android.content.Context;
 import android.content.res.TypedArray;
-import android.graphics.drawable.Drawable;
 import android.util.AttributeSet;
 import android.view.View;
-import android.view.MotionEvent;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.core.content.res.ResourcesCompat;
-import androidx.core.view.ViewCompat;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceViewHolder;
 
@@ -43,6 +39,8 @@ public class CustomSeekBarPreference extends SliderPreference {
 
     private static final String SETTINGS_NS = "http://schemas.android.com/apk/res/com.android.settings";
     private static final String ANDROIDNS = "http://schemas.android.com/apk/res/android";
+
+    private static final float DISABLED_ALPHA = .38f;
 
     private boolean mShowSign;
     @Nullable
@@ -73,6 +71,7 @@ public class CustomSeekBarPreference extends SliderPreference {
     }
 
     private void initDefaults() {
+        setLayoutResource(R.layout.expressive_preference_slider);
         setShowSliderValue(true);
         setHapticFeedbackMode(HAPTIC_FEEDBACK_MODE_ON_TICKS);
         setLabelFormater(new LabelFormatter() {
@@ -168,8 +167,8 @@ public class CustomSeekBarPreference extends SliderPreference {
     }
 
     private void updateSummaryNow() {
-        CharSequence composed = composeSummary(mUserSummary, getValue());
-        super.setSummary(composed);
+        // The value has its own view, see bindValue.
+        super.setSummary(mUserSummary);
     }
 
     private String formatValueForSummary(int v) {
@@ -182,10 +181,17 @@ public class CustomSeekBarPreference extends SliderPreference {
         return s;
     }
 
-    private CharSequence composeSummary(CharSequence userSummary, int v) {
-        final String valueText = formatValueForSummary(v);
-        if (userSummary == null || userSummary.length() == 0) return valueText;
-        return valueText + " \u2022 " + userSummary;
+    /** Shows {@code value} in its pill, and the reset button when it is not the default. */
+    private void bindValue(PreferenceViewHolder holder, int value) {
+        final TextView valueView = (TextView) holder.findViewById(R.id.slider_value);
+        if (valueView != null) {
+            valueView.setText(formatValueForSummary(value));
+        }
+        final View reset = holder.findViewById(R.id.slider_reset);
+        if (reset != null) {
+            reset.setVisibility(isEnabled() && mDefaultValueExists && value != mDefaultValue
+                    ? View.VISIBLE : View.GONE);
+        }
     }
 
     @Override
@@ -202,28 +208,10 @@ public class CustomSeekBarPreference extends SliderPreference {
     public void onBindViewHolder(@NonNull PreferenceViewHolder holder) {
         super.onBindViewHolder(holder);
 
-        final TextView summaryView = (TextView) holder.findViewById(android.R.id.summary);
-        if (summaryView != null) {
-            summaryView.setText(composeSummary(mUserSummary, getValue()));
-        }
-
-        final View labelFrame = holder.findViewById(
-                com.android.settingslib.widget.preference.slider.R.id.label_frame);
-        final TextView startText = (TextView) holder.findViewById(android.R.id.text1);
-        final TextView endText = (TextView) holder.findViewById(android.R.id.text2);
-
-        if (labelFrame != null) {
-            boolean hasStart = startText != null && startText.getText() != null
-                    && startText.getText().length() > 0;
-            boolean hasEnd = endText != null && endText.getText() != null
-                    && endText.getText().length() > 0;
-            boolean parentWantsLabels = hasStart || hasEnd;
-
-            labelFrame.setVisibility((parentWantsLabels || mDefaultValueExists) ? View.VISIBLE : View.GONE);
-        }
-
-        if (endText != null) {
-            attachResetIcon(endText);
+        bindValue(holder, getValue());
+        final View reset = holder.findViewById(R.id.slider_reset);
+        if (reset != null) {
+            reset.setOnClickListener(v -> performReset());
         }
 
         ViewGroup minusFrame = (ViewGroup) holder.findViewById(
@@ -243,7 +231,7 @@ public class CustomSeekBarPreference extends SliderPreference {
 
         if (minusFrame != null && minusIcon != null) {
             minusFrame.setVisibility(View.VISIBLE);
-            minusIcon.setImageResource(R.drawable.ic_custom_seekbar_minus);
+            minusIcon.setImageResource(R.drawable.ic_slider_minus);
             minusFrame.setOnClickListener(v -> {
                 if (!isEnabled()) return;
                 int base = slider != null ? Math.round(slider.getValue()) : getValue();
@@ -255,7 +243,7 @@ public class CustomSeekBarPreference extends SliderPreference {
 
         if (plusFrame != null && plusIcon != null) {
             plusFrame.setVisibility(View.VISIBLE);
-            plusIcon.setImageResource(R.drawable.ic_custom_seekbar_plus);
+            plusIcon.setImageResource(R.drawable.ic_slider_plus);
             plusFrame.setOnClickListener(v -> {
                 if (!isEnabled()) return;
                 int base = slider != null ? Math.round(slider.getValue()) : getValue();
@@ -267,10 +255,10 @@ public class CustomSeekBarPreference extends SliderPreference {
 
         updatePlusMinusEnabledStates(holder);
 
-        if (slider != null && summaryView != null) {
+        if (slider != null) {
             slider.addOnChangeListener((s, value, fromUser) -> {
                 if (fromUser) {
-                    summaryView.setText(composeSummary(mUserSummary, (int) value));
+                    bindValue(holder, (int) value);
                     updatePlusMinusEnabledStates(holder);
                 }
             });
@@ -332,63 +320,18 @@ public class CustomSeekBarPreference extends SliderPreference {
         if (minusFrame != null && minusIcon != null) {
             int min = getMin();
             minusFrame.setEnabled(enabled && (value > min));
-            minusIcon.setEnabled(enabled && (value > min));
+            minusIcon.setAlpha(minusFrame.isEnabled() ? 1f : DISABLED_ALPHA);
         }
         if (plusFrame  != null && plusIcon != null) {
             int max = getMax();
             plusFrame.setEnabled(enabled && (value < max));
-            plusIcon.setEnabled(enabled && (value < max));
+            plusIcon.setAlpha(plusFrame.isEnabled() ? 1f : DISABLED_ALPHA);
         }
-    }
-
-    private void attachResetIcon(TextView tv) {
-        if (!mDefaultValueExists) {
-            tv.setCompoundDrawablesRelativeWithIntrinsicBounds(null, null, null, null);
-            tv.setOnTouchListener(null);
-            tv.setClickable(false);
-            return;
-        }
-
-        final Drawable icon = ResourcesCompat.getDrawable(
-                tv.getResources(), R.drawable.ic_custom_seekbar_reset, tv.getContext().getTheme());
-        if (icon == null) return;
-
-        tv.setCompoundDrawablesRelativeWithIntrinsicBounds(null, null, icon, null);
-        tv.setCompoundDrawablePadding(dp(tv, 6));
-        tv.setClickable(isEnabled());
-        tv.setFocusable(isEnabled());
-
-        final int tapSlop = dp(tv, 8);
-
-        tv.setOnTouchListener((v, ev) -> {
-            if (!isEnabled() || ev.getAction() != MotionEvent.ACTION_UP) return false;
-
-            final boolean isRtl = ViewCompat.getLayoutDirection(tv) == ViewCompat.LAYOUT_DIRECTION_RTL;
-            final Drawable[] drs = tv.getCompoundDrawablesRelative();
-            final Drawable end = drs[2];
-            if (end == null) return false;
-
-            final int iconW = end.getIntrinsicWidth();
-            final int x = (int) ev.getX();
-
-            if (!isRtl) {
-                final int left = tv.getWidth() - ViewCompat.getPaddingEnd(tv) - iconW - tapSlop;
-                if (x >= left) { performReset(); return true; }
-            } else {
-                final int right = ViewCompat.getPaddingStart(tv) + iconW + tapSlop;
-                if (x <= right) { performReset(); return true; }
-            }
-            return false;
-        });
     }
 
     private void performReset() {
         if (mDefaultValueExists) {
             applyUserValue(mDefaultValue, null);
         }
-    }
-
-    private static int dp(TextView v, int dp) {
-        return Math.round(dp * v.getResources().getDisplayMetrics().density);
     }
 }
