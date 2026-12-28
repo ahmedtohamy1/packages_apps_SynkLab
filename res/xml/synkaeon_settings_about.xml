@@ -11,7 +11,7 @@
     <!-- Logo -->
     <com.android.settingslib.widget.LayoutPreference
         android:key="synkaeon_logo"
-        android:layout="@layout/synkaeon_logo"
+        android:layout="@layout/about_hero"
         android:selectable="false" />
 
     <!-- Info -->

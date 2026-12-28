@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Synkaeon
+     SPDX-License-Identifier: Apache-2.0
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="197.6dp"
+    android:height="96dp"
+    android:viewportWidth="535.1"
+    android:viewportHeight="260">
+    <path
+            android:fillType="evenOdd"
+            android:pathData="M109.90 0L503.60 0L442.63 72.54L456.08 120.35L535.13 120.35L497.71 260L104.46 260L136.72 139.58L0 139.58L71.66 74.49L67.54 68.86L79.24 24.73Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:type="linear"
+                    android:startX="0"
+                    android:startY="0"
+                    android:endX="0"
+                    android:endY="260">
+                    <item android:offset="0" android:color="@color/synkaeon_logo_outline_top" />
+                    <item android:offset="0.5" android:color="@color/synkaeon_logo_outline_middle" />
+                    <item android:offset="1" android:color="@color/synkaeon_logo_outline_bottom" />
+                </gradient>
+            </aapt:attr>
+        </path>
+    <path
+            android:fillType="evenOdd"
+            android:fillColor="@color/synkaeon_logo_plate"
+            android:pathData="M111.43 4.32L494.33 4.32L437.86 71.51L452.80 124.67L529.50 124.67L494.39 255.68L110.08 255.68L142.34 135.26L11.18 135.26L77.44 75.08L72.24 67.97L83.05 27.21Z" />
+    <path
+            android:fillType="evenOdd"
+            android:pathData="M380.95 15.99L352.12 123.59L382.23 123.59L393.20 82.80L403.73 123.59L440.28 123.59L424.93 68.76L469.21 15.99L432.56 15.99L400.66 54.66L411.08 15.99ZM285.31 15.99L256.48 123.59L286.58 123.59L300.46 72.06L313.45 123.59L342.47 123.59L371.32 15.99L341.18 15.99L327.32 67.62L314.31 15.99ZM115.57 15.99L93.67 33.25L85.09 65.46L97.63 82.77L134.15 82.77L130.11 97.75L69.90 97.75L41.49 123.59L136.12 123.59L157.95 106.40L166.55 74.18L154.05 56.94L117.46 56.94L121.55 41.83L173.22 41.83L188.64 27.79L178.58 65.46L191.13 82.77L200.78 82.77L189.85 123.59L219.96 123.59L230.92 82.77L240.61 82.77L262.44 65.46L275.68 15.99L245.53 15.99L234.87 55.86L211.27 55.86L221.94 15.99Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:type="linear"
+                    android:startX="0"
+                    android:startY="15.9872"
+                    android:endX="0"
+                    android:endY="123.59">
+                    <item android:offset="0" android:color="@color/synkaeon_logo_first_1" />
+                    <item android:offset="0.44" android:color="@color/synkaeon_logo_first_2" />
+                    <item android:offset="0.5" android:color="@color/synkaeon_logo_first_line" />
+                    <item android:offset="0.56" android:color="@color/synkaeon_logo_first_3" />
+                    <item android:offset="1" android:color="@color/synkaeon_logo_first_4" />
+                </gradient>
+            </aapt:attr>
+        </path>
+    <path
+            android:fillType="evenOdd"
+            android:pathData="M428.22 136.34L399.34 244.01L429.55 244.01L443.39 192.50L456.34 244.01L485.44 244.01L514.27 136.34L484.11 136.34L470.25 187.83L457.25 136.34ZM352 136.34L330.07 153.61L310.49 226.77L323.12 244.01L372.55 244.01L394.40 226.81L413.99 153.61L401.34 136.34ZM264.96 136.34L243.03 153.60L218.79 244.01L294.13 244.01L307.53 218.10L255.90 218.10L259.96 203.20L292.17 203.20L305.57 177.29L266.86 177.29L270.93 162.24L316.13 162.18L329.45 136.34ZM175.76 136.34L148.35 157.90L125.30 244.01L155.51 244.01L161.87 220.33L185.38 220.33L179.04 244.01L209.25 244.01L233.44 153.61L220.79 136.34ZM381.55 162.18L366.49 218.10L342.95 218.10L358.01 162.17ZM201.02 162.18L192.30 194.43L168.76 194.43L177.47 162.18Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:type="linear"
+                    android:startX="0"
+                    android:startY="136.34"
+                    android:endX="0"
+                    android:endY="244.01">
+                    <item android:offset="0" android:color="@color/synkaeon_logo_second_1" />
+                    <item android:offset="0.44" android:color="@color/synkaeon_logo_second_2" />
+                    <item android:offset="0.5" android:color="@color/synkaeon_logo_second_line" />
+                    <item android:offset="0.56" android:color="@color/synkaeon_logo_second_3" />
+                    <item android:offset="1" android:color="@color/synkaeon_logo_second_4" />
+                </gradient>
+            </aapt:attr>
+        </path>
+</vector>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Synkaeon
+     SPDX-License-Identifier: Apache-2.0
+-->
+<org.synkaeon.settings.widget.ExpressiveHeroCard xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="@dimen/synk_page_margin"
+    android:foreground="?android:attr/selectableItemBackground">
+
+    <!-- The S of the logo behind everything -->
+    <ImageView
+        android:layout_width="260dp"
+        android:layout_height="150dp"
+        android:layout_gravity="end|center_vertical"
+        android:layout_marginEnd="-48dp"
+        android:alpha="0.12"
+        android:importantForAccessibility="no"
+        android:scaleType="fitCenter"
+        android:src="@drawable/synkaeon_mark_mono"
+        android:tint="@color/settingslib_materialColorOnPrimaryContainer" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <org.synkaeon.settings.widget.RomLogoView
+            android:layout_width="184dp"
+            android:layout_height="90dp"
+            android:scaleType="fitStart" />
+
+
+        <TextView
+            android:id="@android:id/summary"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:textAppearance="@style/TextAppearance.SettingsLib.BodyMedium"
+            android:textColor="@color/settingslib_materialColorOnPrimaryContainer" />
+
+        <org.synkaeon.settings.widget.RomVersionChip
+            android:layout_width="wrap_content"
+            android:layout_height="32dp"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/synk_hero_chip_background"
+            android:gravity="center"
+            android:paddingHorizontal="14dp"
+            android:singleLine="true"
+            android:textAppearance="@style/TextAppearance.SettingsLib.LabelLarge.Emphasized"
+            android:textColor="@color/settingslib_materialColorOnPrimary" />
+    </LinearLayout>
+</org.synkaeon.settings.widget.ExpressiveHeroCard>

@@ -9,15 +9,20 @@
     android:title="@string/synklab_dashboard_title">
 
     <com.android.settingslib.widget.UntitledPreferenceCategory
-        android:key="top_level_synklab_category">
+        android:key="top_level_synklab_about_category">
 
         <!-- About -->
         <Preference
             android:key="about"
             android:title="@string/about_title"
             android:summary="@string/about_summary"
+            settings:layout="@layout/synk_hero"
             android:icon="@drawable/ic_synklab_about"
             android:fragment="org.synkaeon.settings.fragments.about.About"/>
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
+
+    <com.android.settingslib.widget.UntitledPreferenceCategory
+        android:key="top_level_synklab_category">
 
         <!-- Themes -->
         <org.synkaeon.settings.preferences.CategoryCardPreference

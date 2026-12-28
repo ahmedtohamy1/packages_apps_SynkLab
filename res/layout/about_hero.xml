@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Synkaeon
+     SPDX-License-Identifier: Apache-2.0
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingTop="8dp"
+    android:paddingBottom="8dp">
+
+    <org.synkaeon.settings.widget.ExpressiveHeroCard
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="16dp"
+        android:paddingTop="28dp"
+        android:paddingBottom="20dp">
+
+        <!-- The S of the logo behind everything -->
+        <ImageView
+            android:layout_width="300dp"
+            android:layout_height="172dp"
+            android:layout_gravity="end|center_vertical"
+            android:layout_marginEnd="-72dp"
+            android:alpha="0.12"
+            android:importantForAccessibility="no"
+            android:scaleType="fitCenter"
+            android:src="@drawable/synkaeon_mark_mono"
+            android:tint="@color/settingslib_materialColorOnPrimaryContainer" />
+
+        <org.synkaeon.settings.widget.RomLogoView
+            android:layout_width="match_parent"
+            android:layout_height="124dp"
+            android:layout_marginBottom="8dp"
+            android:scaleType="fitCenter" />
+    </org.synkaeon.settings.widget.ExpressiveHeroCard>
+</FrameLayout>

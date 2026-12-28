@@ -38,6 +38,9 @@
     <!-- The margins of the list and the padding of a row -->
     <dimen name="synk_group_row_inset">64dp</dimen>
 
+    <!-- The card with the ROM's name -->
+    <dimen name="synk_hero_corner_radius">32dp</dimen>
+
     <!-- Edge light -->
     <dimen name="phone_preview_hardware_corner_radius">1.0999756dip</dimen>
     <dimen name="phone_preview_hardware_power_above_volume_dy">-48.0dip</dimen>
