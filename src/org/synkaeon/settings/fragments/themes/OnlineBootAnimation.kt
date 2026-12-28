@@ -227,12 +227,6 @@ internal class OnlineBootAnimationStore(context: Context) {
             .getOrDefault(emptyList())
     }
 
-    /** True when the saved catalog is missing or more than a day old. */
-    fun isStale(): Boolean {
-        val file = File(dir, INDEX)
-        return !file.isFile || System.currentTimeMillis() - file.lastModified() >= MAX_AGE_MS
-    }
-
     /** Downloads the catalog and saves it. Throws when it can't be read. Blocking. */
     fun refresh() {
         val raw = OnlineBootAnimationCatalog.fetchIndex()
@@ -281,6 +275,5 @@ internal class OnlineBootAnimationStore(context: Context) {
         private const val DIR = "online_bootanim"
         private const val PREVIEW_DIR = "online_bootanim_previews"
         private const val INDEX = "bootanimation.json"
-        private const val MAX_AGE_MS = 24L * 60L * 60L * 1000L
     }
 }

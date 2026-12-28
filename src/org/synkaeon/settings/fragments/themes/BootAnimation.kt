@@ -202,16 +202,15 @@ private fun BootAnimationScreen(context: android.content.Context) {
         }
     }
 
-    fun refreshCatalog(force: Boolean = false) {
+    // Shows the saved list at once and then fetches it again, so new styles turn up right away
+    fun refreshCatalog() {
         scope.launch {
+            val previous = withContext(Dispatchers.IO) { store.saved() }
+            if (previous != catalog) catalog = previous
             val loaded = withContext(Dispatchers.IO) {
-                if (!force && !store.isStale()) {
-                    true
-                } else {
-                    runCatching { store.refresh() }
-                        .onFailure { Log.w(TAG, "Online boot animations unavailable", it) }
-                        .isSuccess
-                }
+                runCatching { store.refresh() }
+                    .onFailure { Log.w(TAG, "Online boot animations unavailable", it) }
+                    .isSuccess
             }
             val saved = withContext(Dispatchers.IO) { store.saved() }
             if (saved != catalog) catalog = saved
@@ -429,7 +428,7 @@ private fun BootAnimationScreen(context: android.content.Context) {
                     onlineInfo = onlineInfo,
                     downloading = downloading,
                     catalogFailed = catalogFailed,
-                    onRetryCatalog = { refreshCatalog(force = true) },
+                    onRetryCatalog = { refreshCatalog() },
                     onDelete = { name -> catalog.firstOrNull { it.id == name }?.let(::deleteDownload) },
                     onSelect = { name ->
                         when {
