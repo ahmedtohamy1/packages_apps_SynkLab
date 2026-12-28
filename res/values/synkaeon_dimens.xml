@@ -27,6 +27,9 @@
     <!-- Between the tiles and cards of a page -->
     <dimen name="synk_card_gap">8dp</dimen>
 
+    <!-- A category on the main page -->
+    <dimen name="synk_card_min_height">168dp</dimen>
+
     <!-- Connected button groups -->
     <dimen name="synk_group_gap">2dp</dimen>
     <dimen name="synk_group_height">52dp</dimen>

@@ -44,7 +44,7 @@ object FeatureTiles {
         for (i in 0 until group.preferenceCount) {
             val preference = group.getPreference(i)
             if (!preference.isVisible) continue
-            if (preference is GridTile) {
+            if (preference is GridTile && preference !is CategoryCardPreference) {
                 run += preference
                 continue
             }

@@ -48,4 +48,12 @@
         </attr>
     </declare-styleable>
 
+    <!-- The colour, shape and size of a category's card and header. -->
+    <declare-styleable name="CategoryAccentPreference">
+        <attr name="accentColor" format="color|reference" />
+        <attr name="onAccentColor" format="color|reference" />
+        <attr name="morphShape" />
+        <attr name="wide" format="boolean" />
+    </declare-styleable>
+
 </resources>
