@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+     SPDX-FileCopyrightText: Synkaeon
      SPDX-License-Identifier: Apache-2.0
 -->
-<TextView
+<org.synkaeon.settings.widget.ExpressiveChip
     xmlns:android="http://schemas.android.com/apk/res/android"
     style="@style/ChargingChip"
     android:layout_width="wrap_content"

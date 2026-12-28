@@ -44,6 +44,15 @@ class SelectableTile @JvmOverloads constructor(
     }
 }
 
+/** A filter chip. `isSelected` marks the current one. */
+class ExpressiveChip @JvmOverloads constructor(
+    context: Context, attrs: AttributeSet? = null,
+) : TextView(context, attrs) {
+    init {
+        background = ExpressiveContainerDrawable.chip(context)
+    }
+}
+
 /** A tonal icon button whose corners tighten while it is pressed. */
 class ExpressiveIconButton @JvmOverloads constructor(
     context: Context, attrs: AttributeSet? = null,

@@ -59,10 +59,9 @@
         <item name="android:paddingBottom">@dimen/preview_stage_padding_vertical</item>
     </style>
 
-    <!-- Plain TextView chips. A Material Chip needs the Material 3 theme attributes, which the
-         Settings theme does not define, so the charging pages draw their own. -->
+    <!-- Chips. A Material Chip needs the Material 3 theme attributes, which the Settings theme
+         does not define, so the charging pages use ExpressiveChip. -->
     <style name="ChargingChip">
-        <item name="android:background">@drawable/charging_chip_background</item>
         <item name="android:textColor">@color/charging_chip_text</item>
         <item name="android:textSize">13sp</item>
         <item name="android:gravity">center</item>
