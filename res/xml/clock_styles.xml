@@ -10,7 +10,7 @@
     android:title="@string/ls_clock_title">
 
     <!-- Custom clock style -->
-    <Preference
+    <org.synkaeon.settings.preferences.FeatureTilePreference
         android:key="lockscreen_custom_clock_style"
         android:title="@string/lockscreen_custom_clock_style_title"
         android:summary="@string/lockscreen_custom_clock_style_summary"

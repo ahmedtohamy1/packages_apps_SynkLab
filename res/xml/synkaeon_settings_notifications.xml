@@ -12,7 +12,7 @@
         android:key="notifications_general_category"
         android:title="@string/general_category_title">
 
-        <Preference
+        <org.synkaeon.settings.preferences.FeatureTilePreference
             android:key="essential_notifications"
             android:title="@string/essential_notifications"
             android:summary="@string/essential_notifications_summary"

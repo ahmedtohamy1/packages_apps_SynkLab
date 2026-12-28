@@ -13,21 +13,21 @@
         android:title="@string/themes_fonts_category">
 
         <!-- Font style -->
-        <Preference
+        <org.synkaeon.settings.preferences.FeatureTilePreference
             android:key="system_font"
             android:title="@string/font_styles_title"
             android:summary="@string/font_styles_summary"
             android:fragment="org.synkaeon.settings.fragments.themes.fonts.FontEmojiPickerFragment" />
 
         <!-- Emoji style -->
-        <Preference
+        <org.synkaeon.settings.preferences.FeatureTilePreference
             android:key="persist.sys.ax_emoji_style"
             android:title="@string/emoji_style_title"
             android:fragment="org.synkaeon.settings.fragments.themes.fonts.FontEmojiPickerFragment">
             <extra
                 android:name="tab"
                 android:value="emoji" />
-        </Preference>
+        </org.synkaeon.settings.preferences.FeatureTilePreference>
 
     </PreferenceCategory>
 
@@ -43,7 +43,7 @@
             android:defaultValue="true" />
 
         <!-- Monet settings -->
-        <Preference
+        <org.synkaeon.settings.preferences.FeatureTilePreference
             android:key="monet_settings"
             android:title="@string/themes_monet_title"
             android:summary="@string/themes_monet_summary"
@@ -60,28 +60,28 @@
             android:defaultValue="0" />
 
         <!-- Gradient Customization -->
-        <Preference
+        <org.synkaeon.settings.preferences.FeatureTilePreference
             android:key="gradient_settings"
             android:title="@string/gradient_settings_title"
             android:summary="@string/gradient_settings_summary"
             android:fragment="org.synkaeon.settings.fragments.themes.GradientSettings" />
 
         <!-- Liquid Glass -->
-        <Preference
+        <org.synkaeon.settings.preferences.FeatureTilePreference
             android:key="liquid_glass_settings"
             android:title="@string/liquid_glass_title"
             android:summary="@string/liquid_glass_summary"
             android:fragment="org.synkaeon.settings.fragments.themes.LiquidGlassSettings" />
 
         <!-- ColorOS experience -->
-        <Preference
+        <org.synkaeon.settings.preferences.FeatureTilePreference
             android:key="coloros_experience_settings"
             android:title="@string/coloros_experience_title"
             android:summary="@string/coloros_experience_summary"
             android:fragment="org.synkaeon.settings.fragments.themes.ColorOSExperienceSettings" />
 
         <!-- Volume panel style -->
-        <Preference
+        <org.synkaeon.settings.preferences.FeatureTilePreference
             android:key="volume_panel_style_settings"
             android:title="@string/volume_panel_style_title"
             android:summary="@string/volume_panel_style_summary"
@@ -94,36 +94,36 @@
         android:title="@string/themes_icons_category">
 
         <!-- System icon pack -->
-        <Preference
+        <org.synkaeon.settings.preferences.FeatureTilePreference
             android:key="icon_pack"
             android:title="@string/theme_customization_icon_pack_title"
             android:summary="@string/theme_customization_icon_pack_summary">
             <intent
                 android:targetPackage="com.crdroid.themestore"
                 android:targetClass="com.crdroid.themestore.iconpacks.IconPacksActivity" />
-        </Preference>
+        </org.synkaeon.settings.preferences.FeatureTilePreference>
 
-        <!--<Preference
+        <!--<org.synkaeon.settings.preferences.FeatureTilePreference
             android:key="settings_icon"
             android:title="@string/settings_icon_title"
             android:summary="@string/settings_icon_summary"
             android:fragment="org.synkaeon.settings.fragments.themes.SettingsIcon" />-->
 
         <!-- Icon shape -->
-        <Preference
+        <org.synkaeon.settings.preferences.FeatureTilePreference
             android:key="android.theme.customization.adaptive_icon_shape"
             android:title="@string/themes_icon_shape_title"
             android:fragment="org.synkaeon.settings.fragments.themes.IconShapes"/>
 
         <!-- Navigation bar icons -->
-        <Preference
+        <org.synkaeon.settings.preferences.FeatureTilePreference
             android:key="android.theme.customization.navbar"
             android:title="@string/themes_navigation_bar_icons_title"
             android:summary="@string/themes_navigation_bar_icons_summary"
             android:fragment="org.synkaeon.settings.fragments.themes.NavigationBarIcons"/>
 
         <!-- Udfps icon -->
-        <Preference
+        <org.synkaeon.settings.preferences.FeatureTilePreference
             android:key="udfps_icon"
             android:title="@string/themes_udfps_icon_title"
             android:summary="@string/themes_udfps_icon_summary"
@@ -136,7 +136,7 @@
         android:title="@string/themes_visual_effects_category">
 
         <!-- Boot animation -->
-        <Preference
+        <org.synkaeon.settings.preferences.FeatureTilePreference
             android:key="boot_animation"
             android:title="@string/themes_boot_animation_title"
             android:fragment="org.synkaeon.settings.fragments.themes.BootAnimation"
@@ -151,7 +151,7 @@
             android:defaultValue="0" />
 
         <!-- Udfps animation -->
-        <Preference
+        <org.synkaeon.settings.preferences.FeatureTilePreference
             android:key="udfps_animation"
             android:title="@string/themes_udfps_animation_title"
             android:summary="@string/themes_udfps_animation_summary"
@@ -176,13 +176,13 @@
             android:fragment="org.synkaeon.settings.fragments.themes.LockGlympsSettings"
             android:defaultValue="false" />
 
-        <!--<Preference
+        <!--<org.synkaeon.settings.preferences.FeatureTilePreference
             android:key="video_wallpaper"
             android:title="@string/video_wallpaper_category_title"
             android:summary="@string/video_wallpaper_category_summary"
             android:fragment="org.synkaeon.settings.fragments.themes.VideoWallpaperFragment" />-->
 
-        <Preference
+        <org.synkaeon.settings.preferences.FeatureTilePreference
             android:key="wallpaper_settings"
             android:title="@string/wallpaper_styles_title"
             android:summary="@string/wallpaper_settings_summary"

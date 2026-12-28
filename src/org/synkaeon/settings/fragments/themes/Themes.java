@@ -22,12 +22,12 @@ import com.android.internal.logging.nano.MetricsProto.MetricsEvent;
 import com.android.internal.util.synkaeon.ThemeUtils;
 import com.android.internal.util.synkaeon.Utils;
 import com.android.settings.R;
-import com.android.settings.SettingsPreferenceFragment;
 import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settingslib.search.SearchIndexable;
 
 import java.util.List;
 
+import org.synkaeon.settings.fragments.TilePageFragment;
 import org.synkaeon.settings.fragments.themes.IconShapeController;
 import org.synkaeon.settings.fragments.themes.fonts.EmojiController;
 import org.synkaeon.settings.fragments.themes.fonts.FontController;
@@ -37,7 +37,7 @@ import org.synkaeon.settings.utils.DeviceUtils;
 import org.synkaeon.settings.utils.PreferenceUtils;
 
 @SearchIndexable
-public class Themes extends SettingsPreferenceFragment {
+public class Themes extends TilePageFragment {
 
     private static final String TAG = "Themes";
 

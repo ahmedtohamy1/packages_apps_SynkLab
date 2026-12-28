@@ -22,7 +22,6 @@ import com.android.internal.logging.nano.MetricsProto.MetricsEvent;
 
 import com.android.settings.R;
 import com.android.settings.search.BaseSearchIndexProvider;
-import com.android.settings.SettingsPreferenceFragment;
 import com.android.settings.system.ShadePanelsPreferenceController;
 import com.android.settingslib.search.SearchIndexable;
 
@@ -30,6 +29,7 @@ import java.util.List;
 
 import lineageos.providers.LineageSettings;
 
+import org.synkaeon.settings.fragments.TilePageFragment;
 import org.synkaeon.settings.preferences.SecureSettingListPreference;
 import org.synkaeon.settings.preferences.SystemSettingSwitchPreference;
 import org.synkaeon.settings.utils.DeviceUtils;
@@ -37,7 +37,7 @@ import org.synkaeon.settings.utils.PreferenceUtils;
 import org.synkaeon.settings.utils.SystemUtils;
 
 @SearchIndexable
-public class QuickSettings extends SettingsPreferenceFragment implements
+public class QuickSettings extends TilePageFragment implements
         Preference.OnPreferenceChangeListener {
 
     private static final String TAG = "QuickSettings";

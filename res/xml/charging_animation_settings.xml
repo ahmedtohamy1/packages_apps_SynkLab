@@ -115,14 +115,14 @@
             android:defaultValue="0" />
 
         <!-- Plug-in animation theme -->
-        <Preference
+        <org.synkaeon.settings.preferences.FeatureTilePreference
             android:key="charging_plug_theme"
             android:title="@string/charging_plug_theme_title"
             android:summary="@string/charging_plug_theme_summary">
             <intent
                 android:targetPackage="com.crdroid.themestore"
                 android:targetClass="com.crdroid.themestore.charging.ChargingAnimationsActivity" />
-        </Preference>
+        </org.synkaeon.settings.preferences.FeatureTilePreference>
 
     </PreferenceCategory>
 

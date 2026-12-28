@@ -24,13 +24,13 @@ import com.android.internal.logging.nano.MetricsProto.MetricsEvent;
 import com.android.internal.util.synkaeon.Utils;
 import com.android.settings.R;
 import com.android.settings.search.BaseSearchIndexProvider;
-import com.android.settings.SettingsPreferenceFragment;
 import com.android.settingslib.search.SearchIndexable;
 
 import java.util.List;
 
 import lineageos.providers.LineageSettings;
 
+import org.synkaeon.settings.fragments.TilePageFragment;
 import org.synkaeon.settings.preferences.CustomSeekBarPreference;
 import org.synkaeon.settings.preferences.SystemSettingSwitchPreference;
 import org.synkaeon.settings.utils.PreferenceUtils;
@@ -38,7 +38,7 @@ import org.synkaeon.settings.utils.PreferenceUtils;
 import static org.lineageos.internal.util.DeviceKeysConstants.*;
 
 @SearchIndexable
-public class Miscellaneous extends SettingsPreferenceFragment implements
+public class Miscellaneous extends TilePageFragment implements
         Preference.OnPreferenceChangeListener {
 
     private static final String TAG = "Miscellaneous";

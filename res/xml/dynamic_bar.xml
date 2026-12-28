@@ -84,7 +84,7 @@
         android:defaultValue="0"
         android:dependency="ax_dynamic_bar_enabled" />
 
-    <Preference
+    <org.synkaeon.settings.preferences.FeatureTilePreference
         android:key="dynamic_bar_lyrics_settings"
         android:title="@string/dynamic_bar_lyrics_title"
         android:summary="@string/dynamic_bar_lyrics_settings_summary"
@@ -242,7 +242,7 @@
     <PreferenceCategory
         android:key="dynamic_bar_guide_category">
 
-        <Preference
+        <org.synkaeon.settings.preferences.FeatureTilePreference
             android:key="dynamic_bar_guide"
             android:title="@string/dynamic_bar_guide_title"
             android:summary="@string/dynamic_bar_guide_chip"

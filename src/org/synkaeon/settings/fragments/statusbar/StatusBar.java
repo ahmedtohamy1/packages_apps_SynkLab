@@ -26,7 +26,6 @@ import androidx.preference.PreferenceScreen;
 import com.android.internal.logging.nano.MetricsProto.MetricsEvent;
 import com.android.settings.R;
 import com.android.settings.search.BaseSearchIndexProvider;
-import com.android.settings.SettingsPreferenceFragment;
 import com.android.settings.system.ShadePanelsPreferenceController;
 import com.android.settingslib.search.SearchIndexable;
 
@@ -34,6 +33,7 @@ import java.util.List;
 
 import lineageos.preference.LineageSystemSettingListPreference;
 
+import org.synkaeon.settings.fragments.TilePageFragment;
 import org.synkaeon.settings.preferences.SystemSettingListPreference;
 import org.synkaeon.settings.preferences.ExpressiveDialogs;
 import org.synkaeon.settings.preferences.SecureSettingListPreference;
@@ -47,7 +47,7 @@ import org.synkaeon.settings.utils.SystemUtils;
 import org.synkaeon.settings.utils.TelephonyUtils;
 
 @SearchIndexable
-public class StatusBar extends SettingsPreferenceFragment implements
+public class StatusBar extends TilePageFragment implements
         Preference.OnPreferenceChangeListener {
 
     private static final String TAG = "StatusBar";

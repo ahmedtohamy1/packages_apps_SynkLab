@@ -5,6 +5,7 @@
 
 package org.synkaeon.settings.fragments.powermenu;
 
+import org.synkaeon.settings.fragments.TilePageFragment;
 import android.os.Bundle;
 
 import androidx.preference.Preference;
@@ -13,11 +14,10 @@ import androidx.preference.Preference.OnPreferenceChangeListener;
 import com.android.internal.logging.nano.MetricsProto.MetricsEvent;
 import com.android.settings.R;
 import com.android.settings.search.BaseSearchIndexProvider;
-import com.android.settings.SettingsPreferenceFragment;
 import com.android.settingslib.search.SearchIndexable;
 
 @SearchIndexable
-public class PowerMenu extends SettingsPreferenceFragment implements
+public class PowerMenu extends TilePageFragment implements
         Preference.OnPreferenceChangeListener {
 
     private static final String TAG = "PowerMenu";

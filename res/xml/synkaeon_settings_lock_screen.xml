@@ -13,7 +13,7 @@
         android:title="@string/lock_screen_clock_category">
 
         <!-- Custom clock style -->
-        <Preference
+        <org.synkaeon.settings.preferences.FeatureTilePreference
             android:key="clock_styles_settings"
             android:title="@string/ls_clock_title"
             android:summary="@string/ls_clock_summary"
@@ -26,7 +26,7 @@
         android:title="@string/lock_screen_widgets_category">
 
         <!-- Create My Widget (Google), hidden while only the stub is installed -->
-        <Preference
+        <org.synkaeon.settings.preferences.FeatureTilePreference
             android:key="create_my_widget"
             android:title="@string/create_my_widget_title"
             android:summary="@string/create_my_widget_summary">
@@ -34,7 +34,7 @@
                 android:action="android.intent.action.MAIN"
                 android:targetPackage="com.google.android.apps.yourwidget"
                 android:targetClass="com.google.android.apps.ai.llmwidgets.widgetconfighome.LlmWidgetConfigActivity" />
-        </Preference>
+        </org.synkaeon.settings.preferences.FeatureTilePreference>
 
     </PreferenceCategory>
 
@@ -65,7 +65,7 @@
             android:defaultValue="false" />
 
         <!-- Now Playing saved songs -->
-        <Preference
+        <org.synkaeon.settings.preferences.FeatureTilePreference
             android:key="now_playing_saved_songs"
             android:title="@string/nowplaying_saved_title"
             android:summary="@string/nowplaying_saved_summary"
@@ -175,14 +175,14 @@
             android:summary="@string/lockscreen_smartspace_summary"
             android:defaultValue="true" />
 
-        <Preference
+        <org.synkaeon.settings.preferences.FeatureTilePreference
             android:title="@string/weather_settings_title"
             android:summary="@string/weather_settings_summary">
             <intent
                 android:action="android.intent.action.MAIN"
                 android:targetPackage="org.omnirom.omnijaws"
                 android:targetClass="org.omnirom.omnijaws.SettingsActivity" />
-        </Preference>
+        </org.synkaeon.settings.preferences.FeatureTilePreference>
 
         <org.synkaeon.settings.preferences.SystemSettingSwitchPreference
             android:key="lockscreen_weather_enabled"

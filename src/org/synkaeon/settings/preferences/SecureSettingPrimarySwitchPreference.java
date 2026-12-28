@@ -5,6 +5,7 @@
 
 package org.synkaeon.settings.preferences;
 
+import androidx.preference.PreferenceViewHolder;
 import android.content.Context;
 import android.os.UserHandle;
 import android.provider.Settings;
@@ -14,23 +15,53 @@ import androidx.preference.PreferenceDataStore;
 
 import com.android.settingslib.PrimarySwitchPreference;
 
-public class SecureSettingPrimarySwitchPreference extends PrimarySwitchPreference {
+public class SecureSettingPrimarySwitchPreference extends PrimarySwitchPreference
+        implements GridTile {
 
     private boolean mDefaultValue = false;
+    private boolean mWide = true;
 
     public SecureSettingPrimarySwitchPreference(Context context, AttributeSet attrs, int defStyleAttr) {
         super(context, attrs, defStyleAttr);
         setPreferenceDataStore(new DataStore());
+        setLayoutResource(FeatureTiles.layout(mWide));
     }
 
     public SecureSettingPrimarySwitchPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
         setPreferenceDataStore(new DataStore());
+        setLayoutResource(FeatureTiles.layout(mWide));
     }
 
     public SecureSettingPrimarySwitchPreference(Context context) {
         super(context);
         setPreferenceDataStore(new DataStore());
+        setLayoutResource(FeatureTiles.layout(mWide));
+    }
+
+    @Override
+    public boolean isWide() {
+        return mWide;
+    }
+
+    @Override
+    public void setWide(boolean wide) {
+        mWide = wide;
+        setLayoutResource(FeatureTiles.layout(wide));
+    }
+
+    @Override
+    public void onBindViewHolder(PreferenceViewHolder holder) {
+        super.onBindViewHolder(holder);
+        FeatureTiles.bind(this, holder, Boolean.TRUE.equals(getCheckedState()));
+    }
+
+    @Override
+    public void setChecked(boolean checked) {
+        final boolean changed = !Boolean.valueOf(checked).equals(getCheckedState());
+        super.setChecked(checked);
+        // The tile shows the state with its colour.
+        if (changed) notifyChanged();
     }
 
     @Override

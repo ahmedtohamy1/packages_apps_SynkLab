@@ -149,7 +149,7 @@
             android:summary="@string/qs_widget_slider_corner_summary"
             android:defaultValue="false" />-->
 
-        <Preference
+        <org.synkaeon.settings.preferences.FeatureTilePreference
             android:key="qs_panel_style_page"
             android:title="@string/qs_panel_style_title"
             android:fragment="org.synkaeon.settings.fragments.quicksettings.QsPanelStyleSettings" />
@@ -162,7 +162,7 @@
             android:defaultValue="true" />
 
         <!-- Shade layout -->
-        <Preference
+        <org.synkaeon.settings.preferences.FeatureTilePreference
             android:key="shade_layout"
             android:title="@string/shade_layout_title"
             android:fragment="com.android.settings.system.ShadePanelsFragment" />
@@ -174,7 +174,7 @@
             android:entryValues="@array/qs_tile_animation_style_values"
             android:defaultValue="0" />
 
-        <Preference
+        <org.synkaeon.settings.preferences.FeatureTilePreference
             android:key="qs_layout_columns_rows"
             android:title="@string/quick_settings_layout_columns_rows_title"
             android:summary="@string/quick_settings_layout_columns_rows_summary"

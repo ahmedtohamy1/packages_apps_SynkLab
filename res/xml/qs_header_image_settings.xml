@@ -50,13 +50,13 @@
         android:persistent="false"
         android:dependency="status_bar_custom_header" />
 
-    <Preference
+    <org.synkaeon.settings.preferences.FeatureTilePreference
         android:key="file_header_select"
         android:title="@string/quick_settings_header_file_select_title"
         android:summary="@string/quick_settings_header_file_select_summary"
         android:persistent="false"
         android:dependency="status_bar_custom_header" >
-    </Preference>
+    </org.synkaeon.settings.preferences.FeatureTilePreference>
 
     <org.synkaeon.settings.preferences.SystemSettingSeekBarPreference
         android:key="status_bar_custom_header_height"

@@ -12,7 +12,7 @@
         android:key="miscellaneous_spoofing_category"
         android:title="@string/miscellaneous_spoofing_category">
 
-        <Preference
+        <org.synkaeon.settings.preferences.FeatureTilePreference
             android:key="spoofing"
             android:title="@string/spoofing_title"
             android:summary="@string/spoofing_summary"
@@ -94,7 +94,7 @@
         android:key="miscellaneous_general_category"
         android:title="@string/general_category_title">
 
-        <!--<Preference
+        <!--<org.synkaeon.settings.preferences.FeatureTilePreference
             android:key="sensor_block_settings"
             android:title="@string/sensor_block_title"
             android:summary="@string/sensor_block_summary"
@@ -162,7 +162,7 @@
         android:key="miscellaneous_developer_options_category"
         android:title="@string/miscellaneous_developer_options_category">
 
-        <Preference
+        <org.synkaeon.settings.preferences.FeatureTilePreference
             android:key="default_usb_configuration"
             android:title="@string/usb_default_config_title"
             android:summary="@string/usb_default_config_summary"

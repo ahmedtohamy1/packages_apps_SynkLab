@@ -20,11 +20,11 @@ import androidx.preference.SwitchPreferenceCompat;
 import com.android.internal.logging.nano.MetricsProto.MetricsEvent;
 import com.android.settings.R;
 import com.android.settings.search.BaseSearchIndexProvider;
-import com.android.settings.SettingsPreferenceFragment;
 import com.android.settingslib.search.SearchIndexable;
 
 import java.util.List;
 
+import org.synkaeon.settings.fragments.TilePageFragment;
 import org.synkaeon.settings.preferences.SecureSettingSwitchPreference;
 import org.synkaeon.settings.utils.DeviceUtils;
 import org.synkaeon.settings.utils.PixelAmbientIndicationDetector;
@@ -33,7 +33,7 @@ import org.synkaeon.settings.utils.PreferenceUtils;
 import org.omnirom.omnijaws.client.OmniJawsClient;
 
 @SearchIndexable
-public class LockScreen extends SettingsPreferenceFragment implements
+public class LockScreen extends TilePageFragment implements
         Preference.OnPreferenceChangeListener {
 
     private static final String TAG = "LockScreen";

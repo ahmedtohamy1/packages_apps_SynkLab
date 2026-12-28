@@ -21,6 +21,12 @@
     <!-- The corner radius of the smaller previews drawn inside a list or a card -->
     <dimen name="preview_card_corner_radius">14dp</dimen>
 
+    <!-- Between the cards of a page and the edge of the screen, as the rows have it -->
+    <dimen name="synk_page_margin">16dp</dimen>
+
+    <!-- Between the tiles and cards of a page -->
+    <dimen name="synk_card_gap">8dp</dimen>
+
     <!-- Connected button groups -->
     <dimen name="synk_group_gap">2dp</dimen>
     <dimen name="synk_group_height">52dp</dimen>
