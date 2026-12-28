@@ -17,6 +17,7 @@ import com.android.internal.logging.nano.MetricsProto
 import com.android.settings.R
 import com.android.settings.SettingsPreferenceFragment
 import com.android.settingslib.widget.LayoutPreference
+import org.synkaeon.settings.widget.StyleThumbs
 
 /**
  * The Liquid Glass page. A preview of the shade at the top follows the switch, the style, the
@@ -40,7 +41,7 @@ class LiquidGlassSettings : SettingsPreferenceFragment() {
             val style = newValue.toString().toIntOrNull() ?: STYLE_IOS
             refraction?.isVisible = style == STYLE_IOS
             applyToPreviews { it.setGlassStyle(style) }
-            thumbs.forEachIndexed { i, thumb -> thumb?.setSelected(i == style) }
+            thumbs.forEachIndexed { i, thumb -> thumb?.let { StyleThumbs.setSelected(it, i == style) } }
             true
         }
         findPreference<Preference>(KEY_ENABLED)?.setOnPreferenceChangeListener { _, newValue ->
@@ -98,7 +99,7 @@ class LiquidGlassSettings : SettingsPreferenceFragment() {
             thumb.setMini(true)
             thumb.setGlassStyle(i)
             thumb.setRefraction(readInt(KEY_REFRACTION, DEFAULT_REFRACTION))
-            thumb.isSelected = i == readStyle()
+            StyleThumbs.setSelected(thumb, i == readStyle())
             thumb.contentDescription = title.text
             thumb.importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_YES
             thumb.setOnClickListener { selectStyle(i) }
@@ -122,7 +123,7 @@ class LiquidGlassSettings : SettingsPreferenceFragment() {
         }
         val style = readStyle()
         thumbs.forEachIndexed { i, thumb ->
-            thumb?.setSelected(i == style)
+            thumb?.let { StyleThumbs.setSelected(it, i == style) }
         }
     }
 

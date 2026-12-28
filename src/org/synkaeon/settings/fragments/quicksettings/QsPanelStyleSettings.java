@@ -24,6 +24,8 @@ import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settingslib.search.SearchIndexable;
 import com.android.settingslib.widget.LayoutPreference;
 
+import org.synkaeon.settings.widget.StyleThumbs;
+
 import java.util.ArrayList;
 
 import kotlin.Unit;
@@ -177,7 +179,7 @@ public class QsPanelStyleSettings extends SettingsPreferenceFragment implements
             thumb.setStyle(style);
             thumb.setNothingColorStyle(nothingColors);
             thumb.setRemixLook(remixLook);
-            thumb.setSelected(style == panelStyle);
+            StyleThumbs.setSelected(thumb, style == panelStyle);
             thumb.setContentDescription(title.getText());
             thumb.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_YES);
             thumb.setOnClickListener(v -> selectPanelStyle(style));
@@ -191,7 +193,7 @@ public class QsPanelStyleSettings extends SettingsPreferenceFragment implements
         }
         for (int i = 0; i < mQsStyleThumbs.length; i++) {
             if (mQsStyleThumbs[i] != null) {
-                mQsStyleThumbs[i].setSelected(i == panelStyle);
+                StyleThumbs.setSelected(mQsStyleThumbs[i], i == panelStyle);
             }
         }
     }

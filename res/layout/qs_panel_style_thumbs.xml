@@ -76,8 +76,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
         android:baselineAligned="false"
-        android:orientation="horizontal"
-        android:weightSum="5">
+        android:orientation="horizontal">
 
         <LinearLayout
             style="@style/QsStylePreviewThumbItem">
@@ -117,5 +116,8 @@
                 style="@style/QsStylePreviewThumbTitle"
                 android:text="@string/qs_panel_style_oneui" />
         </LinearLayout>
+
+        <!-- Keeps the columns below those of the first row. -->
+        <Space style="@style/QsStylePreviewThumbItem" />
     </LinearLayout>
 </LinearLayout>

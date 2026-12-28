@@ -23,6 +23,8 @@ import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settingslib.search.SearchIndexable;
 import com.android.settingslib.widget.LayoutPreference;
 
+import org.synkaeon.settings.widget.StyleThumbs;
+
 /**
  * Picks the style of the volume panel. The ColorOS style is the cos_volume part of the ColorOS
  * experience, which SystemUI reads ahead of volume_panel_style, so picking it turns that part on
@@ -88,7 +90,7 @@ public class VolumePanelStyleSettings extends SettingsPreferenceFragment impleme
             final TextView title = thumbsPref.findViewById(titleIds[i]);
             thumb.setMini(true);
             thumb.setStyle(thumbStyle);
-            thumb.setSelected(thumbStyle == style);
+            StyleThumbs.setSelected(thumb, thumbStyle == style);
             thumb.setContentDescription(title.getText());
             thumb.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_YES);
             thumb.setOnClickListener(v -> selectStyle(thumbStyle));
@@ -128,7 +130,7 @@ public class VolumePanelStyleSettings extends SettingsPreferenceFragment impleme
         }
         for (int i = 0; i < mThumbs.length; i++) {
             if (mThumbs[i] != null) {
-                mThumbs[i].setSelected(i == style);
+                StyleThumbs.setSelected(mThumbs[i], i == style);
             }
         }
     }

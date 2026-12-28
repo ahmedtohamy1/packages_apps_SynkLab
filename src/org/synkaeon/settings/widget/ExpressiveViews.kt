@@ -7,10 +7,12 @@ package org.synkaeon.settings.widget
 
 import android.content.Context
 import android.util.AttributeSet
+import android.view.View
 import android.view.accessibility.AccessibilityNodeInfo
 import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.RadioButton
+import android.widget.TextView
 
 /** One choice of a picker grid. `isActivated` marks the current one. */
 class SelectableTile @JvmOverloads constructor(
@@ -48,5 +50,28 @@ class ExpressiveIconButton @JvmOverloads constructor(
 ) : FrameLayout(context, attrs) {
     init {
         background = ExpressiveContainerDrawable.button(context)
+    }
+}
+
+/** Marks a style thumbnail and the title below it as the current one, or not. */
+object StyleThumbs {
+    private const val RESTING_SCALE = .92f
+
+    @JvmStatic
+    fun setSelected(thumb: View, selected: Boolean) {
+        thumb.isSelected = selected
+        (thumb.parent as? LinearLayout)?.let { item ->
+            for (i in 0 until item.childCount) {
+                (item.getChildAt(i) as? TextView)?.isSelected = selected
+            }
+        }
+        val scale = if (selected) 1f else RESTING_SCALE
+        if (!thumb.isLaidOut) {
+            thumb.scaleX = scale
+            thumb.scaleY = scale
+            return
+        }
+        if (thumb.scaleX == scale) return
+        SpringValue(thumb.scaleX) { thumb.scaleX = it; thumb.scaleY = it }.animateTo(scale)
     }
 }
