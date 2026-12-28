@@ -5,6 +5,7 @@
 
 package org.synkaeon.settings.preferences;
 
+import androidx.preference.PreferenceViewHolder;
 import android.content.Context;
 import androidx.preference.ListPreference;
 import android.text.TextUtils;
@@ -13,22 +14,27 @@ import android.provider.Settings;
 
 public class SystemSettingListPreference extends ListPreference {
     private ComposeDialogHandle mPickerDialog;
+    // The layout of the theme, used when the entries do not fit in the row.
+    private int mDialogLayout;
 
     private boolean mAutoSummary = false;
 
     public SystemSettingListPreference(Context context, AttributeSet attrs, int defStyle) {
         super(context, attrs, defStyle);
         setPreferenceDataStore(new SystemSettingsStore(context.getContentResolver()));
+        initLayout();
     }
 
     public SystemSettingListPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
         setPreferenceDataStore(new SystemSettingsStore(context.getContentResolver()));
+        initLayout();
     }
 
     public SystemSettingListPreference(Context context) {
         super(context);
         setPreferenceDataStore(new SystemSettingsStore(context.getContentResolver()));
+        initLayout();
     }
 
     @Override
@@ -62,8 +68,37 @@ public class SystemSettingListPreference extends ListPreference {
         return getValue() == null ? defValue : Integer.valueOf(getValue());
     }
 
+    private void initLayout() {
+        mDialogLayout = getLayoutResource();
+        ListPreferenceChoices.chooseListLayout(this, mDialogLayout);
+    }
+
+    @Override
+    public void setEntries(CharSequence[] entries) {
+        super.setEntries(entries);
+        updateLayout();
+    }
+
+    @Override
+    public void setEntryValues(CharSequence[] entryValues) {
+        super.setEntryValues(entryValues);
+        updateLayout();
+    }
+
+    private void updateLayout() {
+        // 0 while the constructor of the super class runs.
+        if (mDialogLayout != 0) ListPreferenceChoices.chooseListLayout(this, mDialogLayout);
+    }
+
+    @Override
+    public void onBindViewHolder(PreferenceViewHolder holder) {
+        super.onBindViewHolder(holder);
+        ListPreferenceChoices.bindListRow(this, holder);
+    }
+
     @Override
     protected void onClick() {
+        if (ListPreferenceChoices.showsInlineChoices(this)) return;
         mPickerDialog = ListPreferencePicker.openListPicker(this, mPickerDialog);
     }
 

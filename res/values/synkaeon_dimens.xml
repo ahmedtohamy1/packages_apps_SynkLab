@@ -21,6 +21,14 @@
     <!-- The corner radius of the smaller previews drawn inside a list or a card -->
     <dimen name="preview_card_corner_radius">14dp</dimen>
 
+    <!-- Connected button groups -->
+    <dimen name="synk_group_gap">2dp</dimen>
+    <dimen name="synk_group_height">52dp</dimen>
+    <dimen name="synk_group_padding">10dp</dimen>
+    <dimen name="synk_group_min_width">64dp</dimen>
+    <!-- The margins of the list and the padding of a row -->
+    <dimen name="synk_group_row_inset">64dp</dimen>
+
     <!-- Edge light -->
     <dimen name="phone_preview_hardware_corner_radius">1.0999756dip</dimen>
     <dimen name="phone_preview_hardware_power_above_volume_dy">-48.0dip</dimen>
