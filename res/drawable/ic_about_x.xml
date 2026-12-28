@@ -4,13 +4,15 @@
      SPDX-License-Identifier: Apache-2.0
 -->
 
-<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res/com.android.settings">
 
     <item>
-        <com.android.settingslib.widget.AdaptiveIconShapeDrawable
+        <org.synkaeon.settings.widget.MorphShapeDrawable
             android:width="@dimen/dashboard_tile_image_size"
             android:height="@dimen/dashboard_tile_image_size"
-            android:color="@color/homepage_grey_bg" />
+            android:color="@color/homepage_grey_bg"
+            settings:morphShape="cookie4" />
     </item>
 
     <item
