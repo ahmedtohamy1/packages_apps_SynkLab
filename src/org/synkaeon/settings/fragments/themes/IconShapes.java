@@ -20,7 +20,6 @@ import static com.android.internal.util.synkaeon.ThemeUtils.ICON_SHAPE_KEY;
 
 import android.content.Context;
 import android.content.pm.PackageManager;
-import android.content.res.ColorStateList;
 import android.content.res.Resources;
 import android.graphics.drawable.Drawable;
 import android.os.Bundle;
@@ -33,14 +32,12 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.core.graphics.ColorUtils;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.android.internal.logging.nano.MetricsProto.MetricsEvent;
 import com.android.settings.R;
 import com.android.settings.SettingsPreferenceFragment;
-import com.android.settingslib.Utils;
 import com.android.internal.util.synkaeon.ThemeUtils;
 
 import java.lang.ref.WeakReference;
@@ -164,29 +161,24 @@ public class IconShapes extends SettingsPreferenceFragment {
                 holder.name.setText("android".equals(pkg) ? "Default" : "");
             }
 
-            int color = ColorUtils.setAlphaComponent(
-                    Utils.getColorAttrDefaultColor(context, android.R.attr.colorAccent),
-                    pkg.equals(mSelectedPkg) ? 170 : 75);
-            holder.image.setBackgroundTintList(ColorStateList.valueOf(color));
-
-            holder.itemView.findViewById(R.id.option_tile).setBackground(null);
+            holder.image.setBackgroundTintList(
+                    context.getColorStateList(R.color.expressive_tile_shape));
             holder.itemView.setActivated(pkg.equals(mSelectedPkg));
             holder.itemView.setOnClickListener(view -> {
                 if (!pkg.equals(mSelectedPkg)) {
+                    int previous = mPkgs.indexOf(mSelectedPkg);
                     mSelectedPkg = pkg;
                     mThemeUtils.setOverlayEnabled(mCategory, pkg, "android");
+                    // With a payload the tiles keep their views, so the selection can animate.
+                    if (previous >= 0) notifyItemChanged(previous, mSelectedPkg);
+                    notifyItemChanged(mPkgs.indexOf(pkg), mSelectedPkg);
                 }
-                updateActivatedStatus();
             });
         }
 
         @Override
         public int getItemCount() {
             return mPkgs.size();
-        }
-
-        private void updateActivatedStatus() {
-            notifyDataSetChanged();
         }
 
         public static class CustomViewHolder extends RecyclerView.ViewHolder {

@@ -183,8 +183,8 @@ class UdfpsAnimation : SettingsPreferenceFragment() {
             holder.itemView.setOnClickListener {
                 val old = selectedPos
                 selectedPos = position
-                if (old != -1) notifyItemChanged(old)
-                notifyItemChanged(selectedPos)
+                if (old != -1) notifyItemChanged(old, Unit)
+                notifyItemChanged(selectedPos, Unit)
 
                 val bg = drawableLoader(item.animDrawableName)
                 holder.image.background = bg

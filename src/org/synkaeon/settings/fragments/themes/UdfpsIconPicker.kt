@@ -166,8 +166,8 @@ class UdfpsIconPicker : SettingsPreferenceFragment() {
             holder.itemView.setOnClickListener {
                 val old = selectedPos
                 selectedPos = position
-                if (old != -1) notifyItemChanged(old)
-                notifyItemChanged(selectedPos)
+                if (old != -1) notifyItemChanged(old, Unit)
+                notifyItemChanged(selectedPos, Unit)
 
                 Settings.System.putIntForUser(
                     contentResolver,

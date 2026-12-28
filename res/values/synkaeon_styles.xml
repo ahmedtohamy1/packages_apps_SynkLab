@@ -17,9 +17,9 @@
 
     <style name="OptionTitleTextAppearance" parent="@style/TextAppearance.SettingsLib.LabelMedium">
         <item name="android:textAlignment">center</item>
-        <item name="android:textSize">15sp</item>
-        <item name="android:lineHeight">15sp</item>
-        <item name="android:textColor">?android:attr/textColorSecondary</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:lineHeight">18sp</item>
+        <item name="android:textColor">@color/expressive_tile_content</item>
     </style>
 
     <!-- QS panel style thumbnails -->
