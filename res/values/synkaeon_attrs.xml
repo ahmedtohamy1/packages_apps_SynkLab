@@ -30,4 +30,22 @@
         </attr>
     </declare-styleable>
 
+    <!-- The badge behind a category icon. -->
+    <declare-styleable name="MorphShapeDrawable">
+        <attr name="android:color" />
+        <attr name="android:width" />
+        <attr name="android:height" />
+        <attr name="morphShape" format="enum">
+            <enum name="circle" value="0" />
+            <enum name="cookie4" value="1" />
+            <enum name="cookie6" value="2" />
+            <enum name="cookie7" value="3" />
+            <enum name="cookie9" value="4" />
+            <enum name="cookie12" value="5" />
+            <enum name="clover4" value="6" />
+            <enum name="sunny" value="7" />
+            <enum name="pentagon" value="8" />
+        </attr>
+    </declare-styleable>
+
 </resources>
