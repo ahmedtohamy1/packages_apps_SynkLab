@@ -126,7 +126,6 @@ public class IconShapes extends SettingsPreferenceFragment {
         private final ThemeUtils mThemeUtils;
         private final String mCategory;
         private final RecyclerView mRecyclerView;
-        private final String mAppliedPkg;
         private String mSelectedPkg;
 
         public Adapter(Context context, List<String> pkgs, ThemeUtils themeUtils, String category, RecyclerView recyclerView) {
@@ -136,13 +135,11 @@ public class IconShapes extends SettingsPreferenceFragment {
             this.mCategory = category;
             this.mRecyclerView = recyclerView;
 
-            mAppliedPkg = mThemeUtils.getOverlayInfos(mCategory).stream()
+            mSelectedPkg = mThemeUtils.getOverlayInfos(mCategory).stream()
                     .filter(info -> info.isEnabled())
                     .map(info -> info.packageName)
                     .findFirst()
                     .orElse("android");
-
-            mSelectedPkg = mAppliedPkg;
         }
 
         @NonNull
@@ -167,10 +164,9 @@ public class IconShapes extends SettingsPreferenceFragment {
                 holder.name.setText("android".equals(pkg) ? "Default" : "");
             }
 
-            boolean isDefault = "android".equals(mAppliedPkg) && "android".equals(pkg);
             int color = ColorUtils.setAlphaComponent(
                     Utils.getColorAttrDefaultColor(context, android.R.attr.colorAccent),
-                    pkg.equals(mAppliedPkg) || isDefault ? 170 : 75);
+                    pkg.equals(mSelectedPkg) ? 170 : 75);
             holder.image.setBackgroundTintList(ColorStateList.valueOf(color));
 
             holder.itemView.findViewById(R.id.option_tile).setBackground(null);
