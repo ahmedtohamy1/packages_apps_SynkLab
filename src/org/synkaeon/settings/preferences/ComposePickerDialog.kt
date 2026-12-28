@@ -31,6 +31,9 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -44,6 +47,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.LocalConfiguration
@@ -207,13 +211,20 @@ private fun PickerDialog(
                 modifier = Modifier
                     .heightIn(max = maxHeight)
                     .scrollbar(gridState.scrollIndicatorState, Orientation.Vertical),
-                verticalArrangement = Arrangement.spacedBy(4.dp),
-                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                verticalArrangement = Arrangement.spacedBy(2.dp),
+                horizontalArrangement = Arrangement.spacedBy(2.dp),
             ) {
                 itemsIndexed(options) { index, option ->
                     PickerOptionRow(
                         option = option,
                         selected = index == selectedIndex,
+                        shape = when {
+                            index == selectedIndex || landscape || options.size == 1 ->
+                                ExpressiveCorners.single
+                            index == 0 -> ExpressiveCorners.first
+                            index == options.lastIndex -> ExpressiveCorners.last
+                            else -> ExpressiveCorners.middle
+                        },
                         onClick = { onSelect(index) },
                     )
                 }
@@ -241,22 +252,26 @@ private fun PickerDialog(
 }
 
 @Composable
-private fun PickerOptionRow(option: PickerOption, selected: Boolean, onClick: () -> Unit) {
-    val shape = ExpressiveCorners.single
+private fun PickerOptionRow(
+    option: PickerOption,
+    selected: Boolean,
+    shape: Shape,
+    onClick: () -> Unit,
+) {
     val colors = MaterialTheme.colorScheme
-    val contentColor = if (selected) colors.onSecondaryContainer else colors.onSurface
+    val contentColor = if (selected) colors.onPrimaryContainer else colors.onSurface
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .clip(shape)
-            .background(if (selected) colors.secondaryContainer else colors.surfaceContainerHigh)
+            .background(if (selected) colors.primaryContainer else colors.surfaceBright)
             .clickable(
                 interactionSource = null,
                 indication = focusRingRipple(shape),
                 role = Role.RadioButton,
                 onClick = onClick,
             )
-            .padding(horizontal = 12.dp, vertical = 8.dp),
+            .padding(horizontal = 16.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         CompositionLocalProvider(LocalContentColor provides contentColor) {
@@ -282,6 +297,10 @@ private fun PickerOptionRow(option: PickerOption, selected: Boolean, onClick: ()
                     .padding(vertical = if (option.icon == null) 12.dp else 0.dp),
             )
             option.trailing?.invoke()
+            if (selected) {
+                Spacer(Modifier.size(12.dp))
+                Icon(imageVector = Icons.Rounded.Check, contentDescription = null)
+            }
         }
     }
 }
