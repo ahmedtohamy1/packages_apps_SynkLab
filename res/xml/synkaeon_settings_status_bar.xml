@@ -8,6 +8,15 @@
     xmlns:settings="http://schemas.android.com/apk/res/com.android.settings"
     android:title="@string/status_bar_title">
 
+    <org.synkaeon.settings.preferences.CategoryHeaderPreference
+        android:key="status_bar_header"
+        android:title="@string/status_bar_summary"
+        android:icon="@drawable/ic_status_bar"
+        settings:accentColor="@color/homepage_pink_bg"
+        settings:onAccentColor="@color/homepage_pink_fg"
+        settings:morphShape="sunny"
+        settings:searchable="false" />
+
     <PreferenceCategory
         android:key="status_bar_gestures_category"
         android:title="@string/gestures_category_title">

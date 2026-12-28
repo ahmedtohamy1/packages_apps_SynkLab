@@ -14,7 +14,10 @@ import androidx.preference.PreferenceViewHolder
 import com.android.settings.R
 import com.android.settingslib.widget.GroupSectionDividerMixin
 import org.synkaeon.settings.widget.CategoryCardView
+import org.synkaeon.settings.widget.EntranceMotion
+import org.synkaeon.settings.widget.ImageVectorDrawable
 import org.synkaeon.settings.widget.MorphShapeDrawable
+import org.synkaeon.settings.widget.featureIcon
 
 /** Draws the colour, shape and icon of a Synk Lab category. The icon is `android:icon`. */
 abstract class CategoryAccentPreference(
@@ -24,6 +27,10 @@ abstract class CategoryAccentPreference(
     private val accent: Int
     private val onAccent: Int
     private val shape: Int
+    private var entrancePlayed = false
+
+    /** Whether this row starts the entrance of the page's rows. */
+    protected open val startsEntrance = true
 
     init {
         layoutResource = layout
@@ -41,10 +48,20 @@ abstract class CategoryAccentPreference(
         // On a light theme the card is nearly as light as the accent, so the badge swaps them.
         val night = context.resources.configuration.isNightModeActive
         badge.background = MorphShapeDrawable(if (night) accent else onAccent, shape)
-        badge.setImageDrawable(
-            icon?.mutate()?.apply { setTint(if (night) onAccent else accent) })
+        // A header without an icon belongs to a feature and shows the icon of its tile.
+        val glyph = icon?.mutate()
+            ?: ImageVectorDrawable(featureIcon(key?.removeSuffix(HEADER_SUFFIX)))
+        glyph.setTint(if (night) onAccent else accent)
+        badge.setImageDrawable(glyph)
+        if (startsEntrance && !entrancePlayed) {
+            entrancePlayed = true
+            holder.itemView.alpha = 0f
+            holder.itemView.post { EntranceMotion.play(holder.itemView) }
+        }
     }
 }
+
+private const val HEADER_SUFFIX = "_header"
 
 /** A category on the main page of Synk Lab, as a large card. */
 class CategoryCardPreference(context: Context, attrs: AttributeSet?) :
@@ -61,4 +78,15 @@ class CategoryCardPreference(context: Context, attrs: AttributeSet?) :
 
     // Set in XML.
     override fun setWide(wide: Boolean) = Unit
+
+    // The main page starts it, see SynkaeonSettings.
+    override val startsEntrance get() = false
+}
+
+/** The header at the top of a category's page. */
+class CategoryHeaderPreference(context: Context, attrs: AttributeSet?) :
+    CategoryAccentPreference(context, attrs, R.layout.category_header) {
+    init {
+        isSelectable = false
+    }
 }

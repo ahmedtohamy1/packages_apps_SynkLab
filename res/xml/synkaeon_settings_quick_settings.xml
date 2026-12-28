@@ -8,6 +8,15 @@
     xmlns:settings="http://schemas.android.com/apk/res/com.android.settings"
     android:title="@string/quick_settings_title">
 
+    <org.synkaeon.settings.preferences.CategoryHeaderPreference
+        android:key="quick_settings_header"
+        android:title="@string/quick_settings_summary"
+        android:icon="@drawable/ic_quick_settings"
+        settings:accentColor="@color/homepage_pink_bg"
+        settings:onAccentColor="@color/homepage_pink_fg"
+        settings:morphShape="clover4"
+        settings:searchable="false" />
+
     <PreferenceCategory
         android:key="quick_settings_interface_category"
         android:title="@string/quick_settings_interface_category">

@@ -8,6 +8,15 @@
     xmlns:settings="http://schemas.android.com/apk/res/com.android.settings"
     android:title="@string/notifications_title">
 
+    <org.synkaeon.settings.preferences.CategoryHeaderPreference
+        android:key="notifications_header"
+        android:title="@string/notifications_summary"
+        android:icon="@drawable/ic_notifications"
+        settings:accentColor="@color/homepage_orange_bg"
+        settings:onAccentColor="@color/homepage_orange_fg"
+        settings:morphShape="cookie7"
+        settings:searchable="false" />
+
     <!--<PreferenceCategory
         android:key="notifications_general_category"
         android:title="@string/general_category_title">

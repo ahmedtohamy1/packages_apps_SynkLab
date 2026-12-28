@@ -8,6 +8,15 @@
     xmlns:settings="http://schemas.android.com/apk/res/com.android.settings"
     android:title="@string/lock_screen_title">
 
+    <org.synkaeon.settings.preferences.CategoryHeaderPreference
+        android:key="lock_screen_header"
+        android:title="@string/lock_screen_summary"
+        android:icon="@drawable/ic_lock_screen"
+        settings:accentColor="@color/homepage_blue_bg"
+        settings:onAccentColor="@color/homepage_blue_fg"
+        settings:morphShape="cookie4"
+        settings:searchable="false" />
+
     <PreferenceCategory
         android:key="lock_screen_clock_category"
         android:title="@string/lock_screen_clock_category">

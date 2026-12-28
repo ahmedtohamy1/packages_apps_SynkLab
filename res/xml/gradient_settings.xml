@@ -18,6 +18,14 @@
     xmlns:settings="http://schemas.android.com/apk/res/com.android.settings"
     android:title="@string/gradient_settings_title">
 
+    <org.synkaeon.settings.preferences.CategoryHeaderPreference
+        android:key="gradient_settings_header"
+        android:title="@string/gradient_settings_summary"
+        settings:accentColor="@color/homepage_blue_variant_bg"
+        settings:onAccentColor="@color/homepage_blue_variant_fg"
+        settings:morphShape="cookie9"
+        settings:searchable="false" />
+
     <PreferenceCategory
         android:key="gradient_elements"
         android:title="@string/gradient_elements_category" >

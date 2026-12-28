@@ -8,6 +8,15 @@
     xmlns:settings="http://schemas.android.com/apk/res/com.android.settings"
     android:title="@string/miscellaneous_title">
 
+    <org.synkaeon.settings.preferences.CategoryHeaderPreference
+        android:key="miscellaneous_header"
+        android:title="@string/miscellaneous_summary"
+        android:icon="@drawable/ic_miscellaneous"
+        settings:accentColor="@color/homepage_yellow_bg"
+        settings:onAccentColor="@color/homepage_yellow_fg"
+        settings:morphShape="cookie12"
+        settings:searchable="false" />
+
     <PreferenceCategory
         android:key="miscellaneous_spoofing_category"
         android:title="@string/miscellaneous_spoofing_category">

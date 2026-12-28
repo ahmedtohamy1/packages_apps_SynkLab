@@ -5,7 +5,16 @@
 -->
 <PreferenceScreen
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res/com.android.settings"
     android:title="@string/coloros_experience_title">
+
+    <org.synkaeon.settings.preferences.CategoryHeaderPreference
+        android:key="coloros_experience_settings_header"
+        android:title="@string/coloros_experience_summary"
+        settings:accentColor="@color/homepage_blue_variant_bg"
+        settings:onAccentColor="@color/homepage_blue_variant_fg"
+        settings:morphShape="cookie9"
+        settings:searchable="false" />
 
     <PreferenceCategory
         android:key="coloros_experience_category"
