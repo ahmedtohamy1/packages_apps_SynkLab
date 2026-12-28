@@ -19,6 +19,12 @@
     xmlns:settings="http://schemas.android.com/apk/res/com.android.settings"
     android:title="@string/quick_settings_layout_columns_rows_title">
 
+    <org.synkaeon.settings.preferences.PageHeroPreference
+        android:key="qs_layout_hero"
+        android:title="@string/qs_layout_hero_title"
+        android:summary="@string/qs_layout_hero_summary"
+        settings:searchable="false" />
+
     <!-- Columns (portrait) -->
     <org.synkaeon.settings.preferences.SystemSettingSeekBarPreference
         android:key="qs_tiles_columns"

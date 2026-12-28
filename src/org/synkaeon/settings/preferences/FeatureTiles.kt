@@ -112,3 +112,26 @@ class FeatureTilePreference(context: Context, attrs: AttributeSet?) :
         FeatureTiles.bind(this, holder, active = false)
     }
 }
+
+/** The card at the top of a page with one live value and what it means. */
+class PageHeroPreference(context: Context, attrs: AttributeSet?) :
+    Preference(context, attrs), GroupSectionDividerMixin {
+
+    /** The large text. The title says what it is, the summary explains it. */
+    var value: CharSequence = ""
+        set(value) {
+            if (field == value) return
+            field = value
+            notifyChanged()
+        }
+
+    init {
+        layoutResource = R.layout.page_hero
+        isSelectable = false
+    }
+
+    override fun onBindViewHolder(holder: PreferenceViewHolder) {
+        super.onBindViewHolder(holder)
+        (holder.findViewById(R.id.hero_value) as TextView).text = value
+    }
+}

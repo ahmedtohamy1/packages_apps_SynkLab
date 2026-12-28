@@ -15,6 +15,8 @@
  */
 package org.synkaeon.settings.fragments.quicksettings;
 
+import org.synkaeon.settings.preferences.CustomSeekBarPreference;
+import org.synkaeon.settings.preferences.PageHeroPreference;
 import android.content.ContentResolver;
 import android.content.Context;
 import android.os.Bundle;
@@ -32,10 +34,30 @@ public class LayoutSettings extends SettingsPreferenceFragment {
 
     public static final String TAG = "LayoutSettings";
 
+    private static final String KEY_COLUMNS = "qs_tiles_columns";
+    private static final String KEY_ROWS = "qs_tiles_rows";
+
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         addPreferencesFromResource(R.xml.qs_layout_settings);
+        final CustomSeekBarPreference columns = findPreference(KEY_COLUMNS);
+        final CustomSeekBarPreference rows = findPreference(KEY_ROWS);
+        columns.setOnPreferenceChangeListener((preference, value) -> {
+            showLayout((Integer) value, rows.getValue());
+            return true;
+        });
+        rows.setOnPreferenceChangeListener((preference, value) -> {
+            showLayout(columns.getValue(), (Integer) value);
+            return true;
+        });
+        // The sliders read their values when they are attached to the page.
+        showLayout(columns.getValue(), rows.getValue());
+    }
+
+    private void showLayout(int columns, int rows) {
+        final PageHeroPreference hero = findPreference("qs_layout_hero");
+        hero.setValue(getString(R.string.qs_layout_hero_value, columns, rows));
     }
 
     @Override

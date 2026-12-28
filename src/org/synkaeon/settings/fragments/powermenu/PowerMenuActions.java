@@ -16,6 +16,7 @@
 
 package org.synkaeon.settings.fragments.powermenu;
 
+import org.synkaeon.settings.preferences.PageHeroPreference;
 import android.Manifest;
 import android.content.ContentResolver;
 import android.content.Context;
@@ -159,6 +160,7 @@ public class PowerMenuActions extends SettingsPreferenceFragment {
 
     @Override
     public boolean onPreferenceTreeClick(Preference preference) {
+        showCount();
         boolean value;
 
         if (preference == mScreenshotPref) {
@@ -195,7 +197,23 @@ public class PowerMenuActions extends SettingsPreferenceFragment {
         return true;
     }
 
+    /** Shows how many of the actions of this page are in the menu. */
+    private void showCount() {
+        int count = 0;
+        int all = 0;
+        for (SwitchPreferenceCompat action : new SwitchPreferenceCompat[] {mScreenshotPref,
+                mOnTheGoPref, mAirplanePref, mUsersPref, mLockDownPref, mEmergencyPref,
+                mDeviceControlsPref}) {
+            if (action == null) continue;
+            all++;
+            if (action.isChecked()) count++;
+        }
+        final PageHeroPreference hero = findPreference("power_menu_actions_hero");
+        hero.setValue(count + " / " + all);
+    }
+
     private void updatePreferences() {
+        showCount();
         boolean isKeyguardSecure = mLockPatternUtils.isSecure(UserHandle.myUserId());
         if (mLockDownPref != null) {
             mLockDownPref.setEnabled(isKeyguardSecure);

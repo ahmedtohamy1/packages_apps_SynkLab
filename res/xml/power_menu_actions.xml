@@ -20,6 +20,11 @@
     android:key="power_menu_actions"
     android:title="@string/power_menu_actions_title">
 
+    <org.synkaeon.settings.preferences.PageHeroPreference
+        android:key="power_menu_actions_hero"
+        android:title="@string/power_menu_actions_hero_title"
+        settings:searchable="false" />
+
     <SwitchPreferenceCompat
         android:key="screenshot"
         android:title="@string/power_menu_actions_screenshot_title"

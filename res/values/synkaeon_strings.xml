@@ -2036,6 +2036,13 @@
     <string name="lockscreen_hide_lock_icon_title">Hide lock icon</string>
     <string name="lockscreen_hide_lock_icon_summary">Hide the lock and unlock icons on the lockscreen while keeping the fingerprint icon visible</string>
 
+    <!-- Live values at the top of a page -->
+    <string name="clock_hero_title">Clock in the status bar</string>
+    <string name="qs_layout_hero_title">Tiles in quick settings</string>
+    <string name="qs_layout_hero_summary">Columns and rows of the opened panel</string>
+    <string name="qs_layout_hero_value">%1$d × %2$d</string>
+    <string name="power_menu_actions_hero_title">Actions in the power menu</string>
+
     <!-- Slider preferences -->
     <string name="slider_decrease">Decrease</string>
     <string name="slider_increase">Increase</string>

@@ -40,6 +40,7 @@ import java.util.Date;
 import lineageos.preference.LineageSystemSettingListPreference;
 import lineageos.providers.LineageSettings;
 
+import org.synkaeon.settings.preferences.PageHeroPreference;
 import org.synkaeon.settings.preferences.ExpressiveDialogs;
 import org.synkaeon.settings.preferences.SystemSettingListPreference;
 
@@ -102,6 +103,14 @@ public class Clock extends SettingsPreferenceFragment
         parseClockDateFormats();
         mClockDateFormat.setEnabled(dateDisplay > 0);
         mClockDateFormat.setOnPreferenceChangeListener(this);
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        final PageHeroPreference hero = findPreference("clock_hero");
+        hero.setValue(DateFormat.getTimeFormat(getContext()).format(new Date()));
+        hero.setSummary(DateFormat.getLongDateFormat(getContext()).format(new Date()));
     }
 
     @Override
