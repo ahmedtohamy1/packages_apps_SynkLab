@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Synkaeon
+     SPDX-License-Identifier: Apache-2.0
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="14dp"
+    android:height="14dp"
+    android:viewportWidth="14"
+    android:viewportHeight="14">
+    <path
+        android:fillColor="@android:color/white"
+        android:fillType="evenOdd"
+        android:pathData="M7,1A6,6 0 1,0 7,13A6,6 0 1,0 7,1zM7,2.4A4.6,4.6 0 1,1 7,11.6A4.6,4.6 0 1,1 7,2.4zM6.4,4h1.3v3l2.1,1.3l-0.7,1.1l-2.7,-1.7z" />
+</vector>

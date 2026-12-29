@@ -614,6 +614,26 @@
     <!-- Status bar/Network traffic -->
     <string name="status_bar_network_traffic_settings_title">Network traffic monitor</string>
     <string name="status_bar_network_traffic_settings_summary">Display and customize current network traffic levels</string>
+    <string name="network_traffic_preview">Preview of the status bar</string>
+    <string name="network_traffic_style_title">Styles</string>
+    <string name="network_traffic_style_default" translatable="false">Synkaeon</string>
+    <string name="network_traffic_style_hyperos" translatable="false">HyperOS</string>
+    <string name="network_traffic_style_coloros" translatable="false">ColorOS</string>
+    <string name="network_traffic_style_one_ui" translatable="false">One UI</string>
+    <string name="network_traffic_style_dual_row">Two rows</string>
+    <string name="network_traffic_style_single_line">Single line</string>
+    <string name="network_traffic_style_pill">Pill</string>
+    <string name="network_traffic_padding_title">Padding</string>
+    <string name="network_traffic_padding_summary">Extra space on both sides of the monitor</string>
+    <string name="network_traffic_padding_unit" translatable="false">dp</string>
+    <string name="network_traffic_unit_kilobits" translatable="false">kb/s</string>
+    <string name="network_traffic_unit_megabits" translatable="false">Mb/s</string>
+    <string name="network_traffic_unit_gigabits" translatable="false">Gb/s</string>
+    <string name="network_traffic_unit_kilobytes" translatable="false">kB/s</string>
+    <string name="network_traffic_unit_megabytes" translatable="false">MB/s</string>
+    <string name="network_traffic_unit_gigabytes" translatable="false">GB/s</string>
+    <string name="network_traffic_behavior_title">Behavior</string>
+    <string name="network_traffic_content_title">Content</string>
     <string name="network_traffic_mode_title">Display mode</string>
     <string name="network_traffic_mode_up">Upload only</string>
     <string name="network_traffic_mode_down">Download only</string>
