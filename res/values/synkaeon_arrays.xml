@@ -103,7 +103,7 @@
 
     <!-- Themes/Boot animation -->
    <string-array name="themes_boot_animation_entries">
-        <item>Synkaeon</item>
+        <item>Trace</item>
         <item>AOKP</item>
         <item>CyanogenMod</item>
         <item>ctOS</item>
