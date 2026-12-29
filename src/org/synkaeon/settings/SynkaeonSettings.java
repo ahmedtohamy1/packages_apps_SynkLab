@@ -9,6 +9,7 @@ import android.os.Bundle;
 import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
 import org.synkaeon.settings.fragments.TilePageFragment.TileGrid;
+import org.synkaeon.settings.utils.SynkLabStyle;
 import org.synkaeon.settings.widget.EntranceMotion;
 
 import com.android.internal.logging.nano.MetricsProto.MetricsEvent;
@@ -23,6 +24,22 @@ public class SynkaeonSettings extends DashboardFragment {
     private static final String TAG = "SynkaeonSettings";
 
     private boolean mEntrancePlayed;
+    private boolean mExpressive;
+
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        mExpressive = SynkLabStyle.isMainPageExpressive(requireContext());
+        super.onCreate(savedInstanceState);
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        // The switch is on the About page.
+        if (mExpressive != SynkLabStyle.isMainPageExpressive(requireContext())) {
+            requireActivity().recreate();
+        }
+    }
 
     @Override
     protected int getPreferenceScreenResId() {
@@ -48,7 +65,7 @@ public class SynkaeonSettings extends DashboardFragment {
     public void onViewCreated(View view, Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         // A page that is restored, or come back to, stays where it is.
-        if (savedInstanceState == null && !mEntrancePlayed) {
+        if (mExpressive && savedInstanceState == null && !mEntrancePlayed) {
             mEntrancePlayed = true;
             getListView().addOnLayoutChangeListener(new View.OnLayoutChangeListener() {
                 @Override

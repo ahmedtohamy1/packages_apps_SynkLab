@@ -82,7 +82,8 @@ public abstract class TilePageFragment extends SettingsPreferenceFragment {
                 public void getItemOffsets(@NonNull Rect outRect, @NonNull View child,
                         @NonNull RecyclerView parent, @NonNull RecyclerView.State state) {
                     final int position = parent.getChildAdapterPosition(child);
-                    if (!(itemAt(parent, position) instanceof GridTile)) return;
+                    if (!(itemAt(parent, position) instanceof GridTile tile)
+                            || !tile.isSectionDivider()) return;
                     final GridLayoutManager.LayoutParams params =
                             (GridLayoutManager.LayoutParams) child.getLayoutParams();
                     final boolean single = params.getSpanSize() == 1;

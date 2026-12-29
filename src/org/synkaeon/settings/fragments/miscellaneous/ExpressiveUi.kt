@@ -114,6 +114,8 @@ import com.android.settingslib.spa.framework.theme.SettingsShape
 import com.android.settingslib.spa.framework.theme.SettingsTheme
 import com.android.settingslib.spa.framework.theme.SettingsSpace
 import com.android.settingslib.spa.widget.dialog.getDialogWidth
+import com.android.settingslib.spa.widget.ui.CategoryTitle
+import org.synkaeon.settings.utils.SynkLabStyle
 
 // ---------------------------------------------------------------------------
 // Shared Material 3 Expressive building blocks for every SynkLab screen.
@@ -371,6 +373,10 @@ class ExpressiveGroupScope internal constructor() {
 /** The title of a section, as SectionPreferenceCategory shows it on the preference pages. */
 @Composable
 fun SectionTitle(title: String) {
+    if (!SynkLabStyle.isExpressive(LocalContext.current)) {
+        CategoryTitle(title)
+        return
+    }
     Text(
         text = title,
         modifier = Modifier

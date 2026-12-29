@@ -14,6 +14,11 @@
         android:layout="@layout/about_hero"
         android:selectable="false" />
 
+    <com.android.settingslib.widget.LayoutPreference
+        android:key="synkaeon_logo_plain"
+        android:layout="@layout/synkaeon_logo"
+        android:selectable="false" />
+
     <!-- Info -->
     <com.android.settingslib.widget.TopIntroPreference
         android:title="@string/about_intro" />
@@ -26,6 +31,21 @@
             android:key="synkaeon_themed_logo"
             android:title="@string/themed_logo_title"
             android:summary="@string/themed_logo_summary"
+            android:defaultValue="false" />
+
+        <!-- Expressive style, on every page or only on the main one -->
+        <org.synkaeon.settings.preferences.SystemSettingSwitchPreference
+            android:key="synk_lab_expressive"
+            android:title="@string/expressive_style_title"
+            android:summary="@string/expressive_style_summary"
+            android:disableDependentsState="true"
+            android:defaultValue="false" />
+
+        <org.synkaeon.settings.preferences.SystemSettingSwitchPreference
+            android:key="synk_lab_expressive_main"
+            android:title="@string/expressive_main_title"
+            android:summary="@string/expressive_main_summary"
+            android:dependency="synk_lab_expressive"
             android:defaultValue="false" />
     </com.android.settingslib.widget.UntitledPreferenceCategory>
 

@@ -15,14 +15,16 @@ import androidx.preference.PreferenceGroup
 import androidx.preference.PreferenceViewHolder
 import com.android.settings.R
 import com.android.settingslib.widget.GroupSectionDividerMixin
+import com.android.settingslib.widget.OptionalSectionDividerMixin
 import com.android.settingslib.widget.theme.R as ThemeR
+import org.synkaeon.settings.utils.SynkLabStyle
 import org.synkaeon.settings.widget.ImageVectorDrawable
 import org.synkaeon.settings.widget.MorphShapeDrawable
 import org.synkaeon.settings.widget.featureIcon
 import org.synkaeon.settings.widget.featureShape
 
 /** A preference that takes one of the two columns of a page, or both when it is wide. */
-interface GridTile : GroupSectionDividerMixin {
+interface GridTile : OptionalSectionDividerMixin {
     val isWide: Boolean
 
     /** Called before the page is shown. */
@@ -95,21 +97,26 @@ object FeatureTiles {
 class FeatureTilePreference(context: Context, attrs: AttributeSet?) :
     Preference(context, attrs), GridTile {
 
+    private val expressive = SynkLabStyle.isExpressive(context)
+
     override var isWide = true
         private set
 
     init {
-        layoutResource = FeatureTiles.layout(isWide)
+        if (expressive) layoutResource = FeatureTiles.layout(isWide)
     }
 
+    override fun isSectionDivider() = expressive
+
     override fun setWide(wide: Boolean) {
+        if (!expressive) return
         isWide = wide
         layoutResource = FeatureTiles.layout(wide)
     }
 
     override fun onBindViewHolder(holder: PreferenceViewHolder) {
         super.onBindViewHolder(holder)
-        FeatureTiles.bind(this, holder, active = false)
+        if (expressive) FeatureTiles.bind(this, holder, active = false)
     }
 }
 
@@ -127,6 +134,7 @@ class PageHeroPreference(context: Context, attrs: AttributeSet?) :
 
     init {
         layoutResource = R.layout.page_hero
+        isVisible = SynkLabStyle.isExpressive(context)
         isSelectable = false
     }
 

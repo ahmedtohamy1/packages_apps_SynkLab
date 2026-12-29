@@ -15,28 +15,36 @@ import androidx.preference.PreferenceDataStore;
 
 import com.android.settingslib.PrimarySwitchPreference;
 
+import org.synkaeon.settings.utils.SynkLabStyle;
+
 public class SystemSettingPrimarySwitchPreference extends PrimarySwitchPreference
         implements GridTile {
 
     private boolean mDefaultValue = false;
     private boolean mWide = true;
+    private final boolean mExpressive = SynkLabStyle.isExpressive(getContext());
 
     public SystemSettingPrimarySwitchPreference(Context context, AttributeSet attrs, int defStyleAttr) {
         super(context, attrs, defStyleAttr);
         setPreferenceDataStore(new DataStore());
-        setLayoutResource(FeatureTiles.layout(mWide));
+        if (mExpressive) setLayoutResource(FeatureTiles.layout(mWide));
     }
 
     public SystemSettingPrimarySwitchPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
         setPreferenceDataStore(new DataStore());
-        setLayoutResource(FeatureTiles.layout(mWide));
+        if (mExpressive) setLayoutResource(FeatureTiles.layout(mWide));
     }
 
     public SystemSettingPrimarySwitchPreference(Context context) {
         super(context);
         setPreferenceDataStore(new DataStore());
-        setLayoutResource(FeatureTiles.layout(mWide));
+        if (mExpressive) setLayoutResource(FeatureTiles.layout(mWide));
+    }
+
+    @Override
+    public boolean isSectionDivider() {
+        return mExpressive;
     }
 
     @Override
@@ -46,6 +54,7 @@ public class SystemSettingPrimarySwitchPreference extends PrimarySwitchPreferenc
 
     @Override
     public void setWide(boolean wide) {
+        if (!mExpressive) return;
         mWide = wide;
         setLayoutResource(FeatureTiles.layout(wide));
     }
@@ -53,7 +62,7 @@ public class SystemSettingPrimarySwitchPreference extends PrimarySwitchPreferenc
     @Override
     public void onBindViewHolder(PreferenceViewHolder holder) {
         super.onBindViewHolder(holder);
-        FeatureTiles.bind(this, holder, Boolean.TRUE.equals(getCheckedState()));
+        if (mExpressive) FeatureTiles.bind(this, holder, Boolean.TRUE.equals(getCheckedState()));
     }
 
     @Override

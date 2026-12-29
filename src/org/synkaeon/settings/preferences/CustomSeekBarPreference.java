@@ -17,8 +17,11 @@
 package org.synkaeon.settings.preferences;
 
 import android.content.Context;
+import android.content.res.ColorStateList;
 import android.content.res.TypedArray;
+import android.graphics.drawable.Drawable;
 import android.util.AttributeSet;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
@@ -34,6 +37,8 @@ import com.android.settingslib.widget.SliderPreference;
 
 import com.google.android.material.slider.LabelFormatter;
 import com.google.android.material.slider.Slider;
+
+import org.synkaeon.settings.utils.SynkLabStyle;
 
 public class CustomSeekBarPreference extends SliderPreference {
 
@@ -54,6 +59,7 @@ public class CustomSeekBarPreference extends SliderPreference {
     private CharSequence mUserSummary;  
 
     private boolean mInUserDrag = false;
+    private boolean mExpressive;
 
     public CustomSeekBarPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
@@ -71,7 +77,8 @@ public class CustomSeekBarPreference extends SliderPreference {
     }
 
     private void initDefaults() {
-        setLayoutResource(R.layout.expressive_preference_slider);
+        mExpressive = SynkLabStyle.isExpressive(getContext());
+        if (mExpressive) setLayoutResource(R.layout.expressive_preference_slider);
         setShowSliderValue(true);
         setHapticFeedbackMode(HAPTIC_FEEDBACK_MODE_ON_TICKS);
         setLabelFormater(new LabelFormatter() {
@@ -167,8 +174,8 @@ public class CustomSeekBarPreference extends SliderPreference {
     }
 
     private void updateSummaryNow() {
-        // The value has its own view, see bindValue.
-        super.setSummary(mUserSummary);
+        // The value has its own view in the expressive style, see bindValue.
+        super.setSummary(mExpressive ? mUserSummary : composeSummary(getValue()));
     }
 
     private String formatValueForSummary(int v) {
@@ -181,8 +188,19 @@ public class CustomSeekBarPreference extends SliderPreference {
         return s;
     }
 
+    private CharSequence composeSummary(int value) {
+        final String text = formatValueForSummary(value);
+        return mUserSummary == null || mUserSummary.length() == 0
+                ? text : text + " \u2022 " + mUserSummary;
+    }
+
     /** Shows {@code value} in its pill, and the reset button when it is not the default. */
     private void bindValue(PreferenceViewHolder holder, int value) {
+        if (!mExpressive) {
+            final TextView summary = (TextView) holder.findViewById(android.R.id.summary);
+            if (summary != null) summary.setText(composeSummary(value));
+            return;
+        }
         final TextView valueView = (TextView) holder.findViewById(R.id.slider_value);
         if (valueView != null) {
             valueView.setText(formatValueForSummary(value));
@@ -251,6 +269,16 @@ public class CustomSeekBarPreference extends SliderPreference {
                 applyUserValue(newVal, slider);
                 updatePlusMinusEnabledStates(holder);
             });
+        }
+
+        if (!mExpressive) {
+            bindResetIcon(holder);
+            // The expressive layout tints these itself.
+            final ColorStateList tint = getContext().getColorStateList(
+                    com.android.settingslib.widget.theme.R.color
+                            .settingslib_materialColorOnSurfaceVariant);
+            if (minusIcon != null) minusIcon.setImageTintList(tint);
+            if (plusIcon != null) plusIcon.setImageTintList(tint);
         }
 
         updatePlusMinusEnabledStates(holder);
@@ -327,6 +355,30 @@ public class CustomSeekBarPreference extends SliderPreference {
             plusFrame.setEnabled(enabled && (value < max));
             plusIcon.setAlpha(plusFrame.isEnabled() ? 1f : DISABLED_ALPHA);
         }
+    }
+
+    /** The plain style resets with an icon at the end of the line below the slider. */
+    private void bindResetIcon(PreferenceViewHolder holder) {
+        final TextView end = (TextView) holder.findViewById(android.R.id.text2);
+        final View frame = holder.findViewById(
+                com.android.settingslib.widget.preference.slider.R.id.label_frame);
+        if (end == null || !mDefaultValueExists) return;
+        if (frame != null) frame.setVisibility(View.VISIBLE);
+        final Drawable icon = end.getContext().getDrawable(R.drawable.ic_custom_seekbar_reset);
+        final float density = end.getResources().getDisplayMetrics().density;
+        end.setVisibility(View.VISIBLE);
+        end.setCompoundDrawablesRelativeWithIntrinsicBounds(null, null, icon, null);
+        end.setCompoundDrawablePadding(Math.round(6 * density));
+        end.setClickable(isEnabled());
+        end.setFocusable(isEnabled());
+        end.setOnTouchListener((v, event) -> {
+            if (!isEnabled() || event.getAction() != MotionEvent.ACTION_UP) return false;
+            final float reach = end.getPaddingEnd() + icon.getIntrinsicWidth() + 8 * density;
+            final boolean rtl = end.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL;
+            if (rtl ? event.getX() > reach : event.getX() < end.getWidth() - reach) return false;
+            performReset();
+            return true;
+        });
     }
 
     private void performReset() {

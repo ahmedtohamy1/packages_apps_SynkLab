@@ -1665,6 +1665,10 @@
     <string name="about_intro">Synkaeon (sink-AY-on) is a fast-moving Android ROM that stays stable enough for daily use, with deep customization that doesn\u2019t get in the way. Based on LineageOS.</string>
     <string name="themed_logo_title">Themed logo</string>
     <string name="themed_logo_summary">Match the logo to your wallpaper colors</string>
+    <string name="expressive_style_title">Expressive style</string>
+    <string name="expressive_style_summary">Use cards, tiles and headers on the main page and inside every category</string>
+    <string name="expressive_main_title">Expressive main page</string>
+    <string name="expressive_main_summary">Use cards on the main page only</string>
     <string name="about_website_title">Website</string>
     <string name="about_website_summary">Visit our site for updates</string>
     <string name="about_x_title" translatable="false">X</string>

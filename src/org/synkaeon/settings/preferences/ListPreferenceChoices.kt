@@ -11,6 +11,7 @@ import android.widget.TextView
 import androidx.preference.ListPreference
 import androidx.preference.PreferenceViewHolder
 import com.android.settings.R
+import org.synkaeon.settings.utils.SynkLabStyle
 import org.synkaeon.settings.widget.ExpressiveButtonGroup
 
 private const val INLINE_LAYOUT_TAG = "synk_inline_choices"
@@ -21,7 +22,8 @@ private const val INLINE_LAYOUT_TAG = "synk_inline_choices"
  */
 fun chooseListLayout(pref: ListPreference, dialogLayout: Int) {
     pref.layoutResource =
-        if (ExpressiveButtonGroup.fits(pref.context, pref.entries) &&
+        if (SynkLabStyle.isExpressive(pref.context) &&
+            ExpressiveButtonGroup.fits(pref.context, pref.entries) &&
             pref.entryValues?.size == pref.entries.size
         ) R.layout.expressive_preference_choices else dialogLayout
 }
@@ -32,6 +34,7 @@ fun showsInlineChoices(pref: ListPreference) =
 
 /** Binds the buttons, or marks the current value of a row that opens the picker. */
 fun bindListRow(pref: ListPreference, holder: PreferenceViewHolder) {
+    if (!SynkLabStyle.isExpressive(pref.context)) return
     val summary = holder.findViewById(android.R.id.summary) as? TextView
     val entry = pref.entry
     val showsValue = entry != null && summary?.text?.toString() == entry.toString()
