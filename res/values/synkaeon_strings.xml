@@ -5,8 +5,24 @@
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <!-- SynkLab -->
-    <string name="synklab_dashboard_title">Synk Lab</string>
+    <string name="synklab_dashboard_title" translatable="false">Aeon Lab</string>
     <string name="synklab_dashboard_summary">Make it yours</string>
+
+    <!-- One of these is the summary each time Settings opens -->
+    <string-array name="synklab_dashboard_taglines" translatable="false">
+        <item>Make it yours</item>
+        <item>Your phone\'s next level</item>
+        <item>Meet your phone\'s other self</item>
+        <item>Less drama, more options</item>
+        <item>Stay in synk</item>
+        <item>Stock is so last aeon</item>
+        <item>Welcome to the wilderness of settings</item>
+        <item>A little spicy, a lot of Android</item>
+        <item>Tweak it until it goes supernova</item>
+        <item>Armageddon-proof, just reboot</item>
+        <item>Savage looks, gentle on battery</item>
+        <item>Fresh from the cinnamon bun oven</item>
+    </string-array>
 
     <!-- Categories -->
     <string name="themes_title">Themes</string>
