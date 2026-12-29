@@ -291,7 +291,7 @@ private fun StylePicker() {
             text = stringResource(R.string.network_traffic_style_title),
             style = MaterialTheme.typography.titleSmall,
             color = MaterialTheme.colorScheme.primary,
-            modifier = Modifier.padding(start = 16.dp, top = 8.dp),
+            modifier = Modifier.padding(start = 8.dp, top = 8.dp),
         )
         StyleNames.indices.chunked(COLUMNS).forEach { row ->
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
