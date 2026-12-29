@@ -51,12 +51,10 @@ class About : SettingsPreferenceFragment(), Preference.OnPreferenceChangeListene
         private const val OTA_RAW_BASE_TEMPLATE =
             "https://raw.githubusercontent.com/Synkaeon/OTA/%s/"
 
-        // Branch lookup order for OTA maintainer resolution. CNB (Android 17) is
-        // tried first; bka (Android 16) and vic (Android 15) are legacy fallbacks
-        // for maintainers who don't yet have a published CNB entry. A maintainer
-        // who already has a CNB entry is never shadowed by a bka/vic entry for the
-        // same key, even if that lower-priority entry covers different devices.
-        private val OTA_BRANCHES = listOf("cnb", "bka", "vic")
+        private val OTA_BRANCHES = listOf("cnb")
+
+        // Builds without Google Apps, their device info is on the branch above.
+        private const val OTA_VANILLA_SUFFIX = "-vanilla"
 
         // A maintainer is listed only if at least one of their devices has an
         // OTA build whose "timestamp" falls inside this many months.
@@ -284,13 +282,12 @@ class About : SettingsPreferenceFragment(), Preference.OnPreferenceChangeListene
 
     /**
      * Resolves the full current-maintainers list by walking OTA_BRANCHES in
-     * priority order (cnb, then bka, then vic). Each branch's device tree is
+     * priority order. Each branch's device tree is
      * fetched and aggregated independently, then merged: a maintainer key
      * (maintainer + github, case-insensitive) already satisfied by a
      * higher-priority branch is skipped entirely in lower-priority branches,
      * even if that lower-priority branch would have contributed different
-     * devices for the same maintainer. Maintainers with no cnb entry at all
-     * still fall through to bka/vic normally.
+     * devices for the same maintainer.
      */
     private fun fetchMaintainersFromOtaWithConditionalTree(): FetchResult? {
         val branchEtags = LinkedHashMap<String, String>()
@@ -389,18 +386,10 @@ class About : SettingsPreferenceFragment(), Preference.OnPreferenceChangeListene
                 val type = UrlUtils.trimToEmpty(node.optString("type", ""))
                 val path = UrlUtils.trimToEmpty(node.optString("path", ""))
                 if (type != "blob") continue
-                if (!path.startsWith("builds/") || !path.endsWith(".json")) continue
+                if (!path.startsWith("devices/") || !path.endsWith(".json")) continue
 
-                val rawUrl = rawBase + path
                 try {
-                    val deviceJson = NetworkUtils.fetchString(rawUrl, null)
-                    if (deviceJson.isNullOrEmpty()) continue
-
-                    val deviceRoot = JSONObject(deviceJson)
-                    val response = deviceRoot.optJSONArray("response") ?: continue
-                    if (response.length() == 0) continue
-
-                    val entry = response.optJSONObject(0) ?: continue
+                    val entry = fetchOtaEntry(rawBase + path) ?: continue
                     if (!entry.optBoolean("currently_maintained", false)) continue
 
                     val maintainer = UrlUtils.trimToEmpty(entry.optString("maintainer", ""))
@@ -412,7 +401,19 @@ class About : SettingsPreferenceFragment(), Preference.OnPreferenceChangeListene
 
                     if (maintainer.isEmpty() || device.isEmpty()) continue
 
-                    val deviceLabel = formatDeviceLabel(oem, device)
+                    // The build info of a device has the same file name in builds/.
+                    val buildPath = path.replaceFirst("devices/", "builds/")
+                    val gappsTs = fetchBuildTimestamp(branch, buildPath)
+                    val vanillaTs = fetchBuildTimestamp(branch + OTA_VANILLA_SUFFIX, buildPath)
+                    val buildTs = maxOf(gappsTs, vanillaTs)
+                    if (buildTs == 0L) continue
+
+                    val label = formatDeviceLabel(oem, device)
+                    val deviceLabel = when {
+                        vanillaTs == 0L -> label
+                        gappsTs == 0L -> "$label (Vanilla)"
+                        else -> "$label (+ Vanilla)"
+                    }
                     val key = normalizeKey(maintainer, github)
                     var bucket = aggregate[key]
                     if (bucket == null) {
@@ -425,7 +426,6 @@ class About : SettingsPreferenceFragment(), Preference.OnPreferenceChangeListene
                     }
                     val forumLink = if (UrlUtils.isValidHttpUrl(forum)) forum else null
                     bucket.deviceEntries.add(DeviceEntry(deviceLabel, forumLink))
-                    val buildTs = entry.optLong("timestamp", 0L)
                     if (buildTs > bucket.newestBuildTs) bucket.newestBuildTs = buildTs
 
                 } catch (e: Exception) {
@@ -433,9 +433,7 @@ class About : SettingsPreferenceFragment(), Preference.OnPreferenceChangeListene
                 }
             }
 
-            // Drop maintainers with no build inside the active window. Doing this
-            // per branch (before the cross-branch merge) means a maintainer whose
-            // cnb builds are all stale can still be picked up from bka/vic.
+            // Drop maintainers with no build inside the active window.
             aggregate.entries.removeAll { it.value.newestBuildTs < cutoffSec }
 
             BranchFetchResult(aggregate, r.etag, r.lastModified)
@@ -444,6 +442,22 @@ class About : SettingsPreferenceFragment(), Preference.OnPreferenceChangeListene
             Log.e(TAG, "Failed loading OTA maintainers for $branch", e)
             null
         }
+    }
+
+    /** Returns the date of the last build on a branch, or 0 if there is none. */
+    private fun fetchBuildTimestamp(branch: String, path: String): Long = try {
+        val url = String.format(OTA_RAW_BASE_TEMPLATE, branch) + path
+        fetchOtaEntry(url)?.optLong("timestamp", 0L) ?: 0L
+    } catch (e: Exception) {
+        Log.d(TAG, "No build info: $branch/$path", e)
+        0L
+    }
+
+    /** Returns the first entry of an OTA JSON, or null if it has none. */
+    private fun fetchOtaEntry(url: String): JSONObject? {
+        val json = NetworkUtils.fetchString(url, null)
+        if (json.isNullOrEmpty()) return null
+        return JSONObject(json).optJSONArray("response")?.optJSONObject(0)
     }
 
     // -------------------------------------------------------------------------

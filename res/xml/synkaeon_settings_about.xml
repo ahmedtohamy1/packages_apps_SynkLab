@@ -88,4 +88,15 @@
             android:summary="@string/about_founder_1_summary" />
     </com.android.settingslib.widget.UntitledPreferenceCategory>
 
+    <com.android.settingslib.widget.UntitledPreferenceCategory
+        android:key="current_maintainers_category">
+
+        <!-- Current maintainers, from the OTA repository -->
+        <Preference
+            android:key="current_maintainers"
+            android:title="@string/about_current_maintainers_title"
+            android:summary="@string/about_current_maintainers_tap_to_view"
+            android:persistent="false" />
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
+
 </PreferenceScreen>
