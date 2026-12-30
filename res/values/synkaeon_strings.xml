@@ -45,6 +45,9 @@
     <!-- App switcher of the back gesture -->
     <string name="back_app_switcher_title">Hold back gesture to switch apps</string>
     <string name="back_app_switcher_summary">Hold a back swipe, slide up or down and let go to open one of the last three apps</string>
+    <string name="back_app_switcher_delay_title">Hold time</string>
+    <string name="back_app_switcher_delay_summary">How long to hold until the apps show</string>
+    <string name="unit_milliseconds_short" translatable="false">ms</string>
     <string name="back_app_switcher_off_title">Off</string>
     <string name="back_app_switcher_off_summary">Holding the back gesture does nothing</string>
     <string name="back_app_switcher_cards_title">Cards</string>

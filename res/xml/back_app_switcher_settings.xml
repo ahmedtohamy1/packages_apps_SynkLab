@@ -4,7 +4,18 @@
      SPDX-License-Identifier: Apache-2.0
 -->
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res/com.android.settings"
     android:title="@string/back_app_switcher_title">
+
+    <org.synkaeon.settings.preferences.SystemSettingSeekBarPreference
+        android:key="back_gesture_app_switcher_delay"
+        android:title="@string/back_app_switcher_delay_title"
+        android:summary="@string/back_app_switcher_delay_summary"
+        android:defaultValue="180"
+        android:max="500"
+        settings:min="80"
+        settings:interval="20"
+        settings:units="@string/unit_milliseconds_short" />
 
     <org.synkaeon.settings.fragments.miscellaneous.BackAppSwitcherPreference />
 
