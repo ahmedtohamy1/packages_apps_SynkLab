@@ -5,6 +5,7 @@
 
 package org.synkaeon.settings.fragments.miscellaneous
 
+import android.content.ContentResolver
 import android.content.Context
 import android.os.Bundle
 import android.os.UserHandle
@@ -20,15 +21,18 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.RadioButton
+import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.remember
@@ -49,6 +53,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.lerp
 import com.android.internal.logging.nano.MetricsProto.MetricsEvent
@@ -110,97 +115,207 @@ private enum class Style(@StringRes val title: Int, @StringRes val summary: Int)
     val value = ordinal + 1
 }
 
+private const val DEFAULT_DELAY = 100
+private const val MIN_DELAY = 40
+private const val MAX_DELAY = 400
+
+private fun ContentResolver.read(key: String, fallback: Int) =
+    Settings.System.getIntForUser(this, key, fallback, UserHandle.USER_CURRENT)
+
+private fun ContentResolver.write(key: String, value: Int) {
+    Settings.System.putIntForUser(this, key, value, UserHandle.USER_CURRENT)
+}
+
+/** The switch, a large preview of the chosen style, the four styles and the time to hold. */
 @Composable
 private fun StylePicker() {
     val resolver = LocalContext.current.contentResolver
     var current by remember {
-        mutableIntStateOf(
-            Settings.System.getIntForUser(
-                resolver,
-                Settings.System.BACK_GESTURE_APP_SWITCHER,
-                0,
-                UserHandle.USER_CURRENT,
-            )
+        mutableIntStateOf(resolver.read(Settings.System.BACK_GESTURE_APP_SWITCHER, 0))
+    }
+    // The style that the switch brings back
+    var last by remember { mutableIntStateOf(if (current > 0) current else Style.CARDS.value) }
+    var delay by remember {
+        mutableFloatStateOf(
+            resolver
+                .read(Settings.System.BACK_GESTURE_APP_SWITCHER_DELAY, DEFAULT_DELAY)
+                .coerceIn(MIN_DELAY, MAX_DELAY)
+                .toFloat()
         )
     }
     fun pick(value: Int) {
         current = value
-        Settings.System.putIntForUser(
-            resolver,
-            Settings.System.BACK_GESTURE_APP_SWITCHER,
-            value,
-            UserHandle.USER_CURRENT,
-        )
+        if (value > 0) last = value
+        resolver.write(Settings.System.BACK_GESTURE_APP_SWITCHER, value)
     }
+    val enabled = current > 0
+    val shown = Style.entries[(if (enabled) current else last).coerceIn(1, Style.entries.size) - 1]
+    val colors = MaterialTheme.colorScheme
+    val card = RoundedCornerShape(28.dp)
+
     Column(
-        modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp).selectableGroup(),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+        modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        StyleCard(
-            null,
-            R.string.back_app_switcher_off_title,
-            R.string.back_app_switcher_off_summary,
-            current == 0,
+        Surface(
+            modifier =
+                Modifier.fillMaxWidth()
+                    .clip(card)
+                    .toggleable(value = enabled, role = Role.Switch) {
+                        pick(if (it) last else 0)
+                    },
+            shape = card,
+            color = if (enabled) colors.primaryContainer else colors.surfaceBright,
+            contentColor = if (enabled) colors.onPrimaryContainer else colors.onSurface,
         ) {
-            pick(0)
+            Row(
+                modifier = Modifier.padding(horizontal = 24.dp, vertical = 16.dp),
+                horizontalArrangement = Arrangement.spacedBy(16.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    stringResource(R.string.back_app_switcher_title),
+                    style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier.weight(1f),
+                )
+                Switch(checked = enabled, onCheckedChange = null)
+            }
         }
-        Style.entries.forEach {
-            StyleCard(it, it.title, it.summary, current == it.value) { pick(it.value) }
+
+        Surface(modifier = Modifier.fillMaxWidth(), shape = card, color = colors.surfaceBright) {
+            Column(
+                modifier = Modifier.padding(20.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                StylePreview(shown, enabled, Modifier.size(200.dp, 274.dp))
+                Text(stringResource(shown.title), style = MaterialTheme.typography.titleLarge)
+                Text(
+                    stringResource(shown.summary),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = colors.onSurfaceVariant,
+                    textAlign = TextAlign.Center,
+                )
+            }
+        }
+
+        Text(
+            stringResource(R.string.back_app_switcher_style_header),
+            style = MaterialTheme.typography.titleSmall,
+            color = colors.primary,
+            modifier = Modifier.padding(start = 16.dp, top = 8.dp),
+        )
+        Column(
+            modifier = Modifier.selectableGroup(),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Style.entries.chunked(2).forEach { row ->
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    row.forEach {
+                        StyleTile(it, current == it.value, Modifier.weight(1f)) { pick(it.value) }
+                    }
+                }
+            }
+        }
+
+        Surface(modifier = Modifier.fillMaxWidth(), shape = card, color = colors.surfaceBright) {
+            Column(modifier = Modifier.padding(horizontal = 24.dp, vertical = 16.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        stringResource(R.string.back_app_switcher_delay_title),
+                        style = MaterialTheme.typography.titleMedium,
+                        modifier = Modifier.weight(1f),
+                    )
+                    Text(
+                        "${delay.roundToInt()} " +
+                            stringResource(R.string.unit_milliseconds_short),
+                        style = MaterialTheme.typography.titleMedium,
+                        color = colors.primary,
+                    )
+                }
+                Text(
+                    stringResource(R.string.back_app_switcher_delay_summary),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = colors.onSurfaceVariant,
+                )
+                Slider(
+                    value = delay,
+                    onValueChange = { delay = (it / 10f).roundToInt() * 10f },
+                    onValueChangeFinished = {
+                        resolver.write(
+                            Settings.System.BACK_GESTURE_APP_SWITCHER_DELAY,
+                            delay.roundToInt(),
+                        )
+                    },
+                    valueRange = MIN_DELAY.toFloat()..MAX_DELAY.toFloat(),
+                    enabled = enabled,
+                )
+                Row {
+                    Text(
+                        stringResource(R.string.back_app_switcher_faster),
+                        style = MaterialTheme.typography.labelMedium,
+                        modifier = Modifier.weight(1f),
+                    )
+                    Text(
+                        stringResource(R.string.back_app_switcher_slower),
+                        style = MaterialTheme.typography.labelMedium,
+                    )
+                }
+            }
         }
     }
 }
 
 @Composable
-private fun StyleCard(
-    style: Style?,
-    @StringRes title: Int,
-    @StringRes summary: Int,
+private fun StyleTile(
+    style: Style,
     selected: Boolean,
+    modifier: Modifier,
     onClick: () -> Unit,
 ) {
     val colors = MaterialTheme.colorScheme
+    val shape = RoundedCornerShape(24.dp)
     Surface(
         modifier =
-            Modifier.fillMaxWidth()
-                .clip(RoundedCornerShape(28.dp))
+            modifier
+                .clip(shape)
                 .selectable(selected = selected, role = Role.RadioButton, onClick = onClick),
-        shape = RoundedCornerShape(28.dp),
+        shape = shape,
         color = if (selected) colors.primaryContainer else colors.surfaceBright,
         contentColor = if (selected) colors.onPrimaryContainer else colors.onSurface,
     ) {
-        Row(
-            modifier = Modifier.padding(16.dp),
-            horizontalArrangement = Arrangement.spacedBy(16.dp),
-            verticalAlignment = Alignment.CenterVertically,
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(vertical = 14.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            if (style != null) StylePreview(style)
-            Column(
-                modifier = Modifier.weight(1f),
-                verticalArrangement = Arrangement.spacedBy(4.dp),
-            ) {
-                Text(stringResource(title), style = MaterialTheme.typography.titleMedium)
-                Text(stringResource(summary), style = MaterialTheme.typography.bodyMedium)
-            }
-            RadioButton(selected = selected, onClick = null)
+            StylePreview(style, false, Modifier.size(100.dp, 137.dp))
+            Text(stringResource(style.title), style = MaterialTheme.typography.titleSmall)
         }
     }
 }
 
-/** A small phone that plays the gesture: hold, up, down, open the app. */
+/** A small phone that plays the gesture, or stands still with the menu open. */
 @Composable
-private fun StylePreview(style: Style) {
+private fun StylePreview(style: Style, animated: Boolean, modifier: Modifier) {
     val colors = MaterialTheme.colorScheme
-    val gesture = remember(style) { PreviewGesture() }
-    var frame by remember { mutableLongStateOf(0L) }
+    val gesture =
+        remember(style, animated) {
+            PreviewGesture().also {
+                // Far enough into the gesture that the menu is open
+                if (!animated) repeat(118) { step -> it.step(1L + step * 16_000_000L) }
+            }
+        }
+    var frame by remember(gesture) { mutableLongStateOf(0L) }
     LaunchedEffect(gesture) {
-        while (true) {
+        while (animated) {
             withFrameNanos {
                 gesture.step(it)
                 frame = it
             }
         }
     }
-    Canvas(Modifier.size(124.dp, 170.dp).clip(RoundedCornerShape(20.dp))) {
+    Canvas(modifier.clip(RoundedCornerShape(20.dp))) {
         // Draws again with every frame
         if (frame >= 0) drawPhone(style, gesture, colors)
     }
@@ -378,7 +493,8 @@ private fun DrawScope.drawRows(
         val appear = gesture.appeared[i].value
         val choose = gesture.chosen[i].value
         val radius = 15f * (0.88f + 0.12f * choose)
-        val center = Offset(left + 26f - 12f * (1f - appear), top + 6f + 46f * i + 23f)
+        val push = if (width > 100f) 0f else 4f * choose
+        val center = Offset(left + 26f - 12f * (1f - appear) + push, top + 6f + 46f * i + 23f)
         val alpha = (appear * shown).coerceIn(0f, 1f)
         drawCircle(apps[i], radius, center, alpha = alpha)
         val visible = choose.coerceIn(0f, 1f)
@@ -413,6 +529,8 @@ private fun DrawScope.drawFan(
         val distance = (86f + 8f * choose) * appear
         val center = Offset(cos(angle) * distance, middle + sin(angle) * distance)
         val radius = (21f * (0.4f + 0.45f * appear + 0.15f * choose)).coerceAtLeast(0f)
+        val ring = choose.coerceIn(0f, 1f) * shown
+        drawCircle(colors.primaryContainer, radius + 5f, center, alpha = ring)
         drawCircle(apps[i], radius, center, alpha = (appear * shown).coerceIn(0f, 1f))
         val visible = choose.coerceIn(0f, 1f)
         drawLabel(center.x + 28f - 10f * (1f - visible), center.y, colors, visible * shown)

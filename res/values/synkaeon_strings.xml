@@ -48,8 +48,9 @@
     <string name="back_app_switcher_delay_title">Hold time</string>
     <string name="back_app_switcher_delay_summary">How long to hold until the apps show</string>
     <string name="unit_milliseconds_short" translatable="false">ms</string>
-    <string name="back_app_switcher_off_title">Off</string>
-    <string name="back_app_switcher_off_summary">Holding the back gesture does nothing</string>
+    <string name="back_app_switcher_style_header">Style</string>
+    <string name="back_app_switcher_faster">Faster</string>
+    <string name="back_app_switcher_slower">Slower</string>
     <string name="back_app_switcher_cards_title">Cards</string>
     <string name="back_app_switcher_cards_summary">Icon and name in rows</string>
     <string name="back_app_switcher_capsule_title">Capsule</string>
