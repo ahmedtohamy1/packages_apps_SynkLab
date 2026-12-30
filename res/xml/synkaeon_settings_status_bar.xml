@@ -106,6 +106,13 @@
                 <intent android:action="com.android.settings.action.STATUS_BAR_TUNER" />
         </org.synkaeon.settings.preferences.FeatureTilePreference>
 
+        <!-- Templates: icons, battery and order together -->
+        <org.synkaeon.settings.preferences.FeatureTilePreference
+            android:key="status_bar_templates"
+            android:title="@string/status_bar_templates_title"
+            android:summary="@string/status_bar_templates_summary"
+            android:fragment="org.synkaeon.settings.fragments.statusbar.StatusBarTemplates" />
+
         <!-- Signal icons -->
         <org.synkaeon.settings.preferences.FeatureTilePreference
             android:key="signal_icons"

@@ -173,6 +173,9 @@ public class StatusBar extends TilePageFragment implements
         if (!DeviceUtils.deviceSupportsBluetooth(context)) {
             mIconsCategory.removePreference(mBluetoothBatteryStatus);
         }
+        if (!StatusBarTemplates.isAvailable(context)) {
+            mIconsCategory.removePreferenceRecursively("status_bar_templates");
+        }
 
         mClockChip = findPreference(KEY_CLOCK_CHIP);
         updateClockChipSummary();

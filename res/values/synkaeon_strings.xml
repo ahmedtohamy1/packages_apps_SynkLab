@@ -2096,4 +2096,12 @@
     <string name="slider_decrease">Decrease</string>
     <string name="slider_increase">Increase</string>
     <string name="slider_reset">Reset to default</string>
+
+    <!-- Status bar templates -->
+    <string name="status_bar_templates_title">Status bar templates</string>
+    <string name="status_bar_templates_summary">Icons, battery and icon order of other systems</string>
+    <string name="status_bar_template_default">Default</string>
+    <string name="status_bar_template_default_summary">Your own icons and battery style</string>
+    <string name="status_bar_template_xiaomi" translatable="false">Xiaomi HyperOS</string>
+    <string name="status_bar_template_samsung" translatable="false">Samsung One UI</string>
 </resources>
